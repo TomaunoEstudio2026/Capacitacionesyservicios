@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<meta name="theme-color" content="#000"/>
+<title>Tomauno — Cursos & Capacitaciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  --red:#e8000a;--red2:#b5000a;--black:#000;--gray:#111;--gray2:#181818;--gray3:#242424;--gray4:#333;
+  --text:#fff;--text2:#aaa;--text3:#555;--border:#222;
+  --radius:16px;--radius-sm:10px;--font:'Outfit',sans-serif;--display:'Bebas Neue',sans-serif;
+}
+html,body{background:var(--black);color:var(--text);font-family:var(--font);min-height:100%;overflow-x:hidden;scroll-behavior:smooth;}
+
+/* FONDO CANVAS ANIMADO */
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:1;}
+.grain-overlay{z-index:1!important;}
+
+/* GRAIN */
+.grain-overlay{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.4;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:300;height:64px;background:rgba(0,0,0,.9);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;justify-content:space-between;padding:0 20px;}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;text-decoration:none;}
+.logo-mark{width:40px;height:40px;border-radius:50%;overflow:hidden;border:1.5px solid rgba(255,255,255,.15);flex-shrink:0;background:#111;display:flex;align-items:center;justify-content:center;}
+.logo-mark img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.logo-txt{font-family:var(--display);font-size:30px;letter-spacing:1px;line-height:1;color:#fff;}
+.logo-txt em{color:var(--red);font-style:normal;}
+.logo-sub{font-size:9px;color:var(--text3);letter-spacing:.18em;text-transform:uppercase;}
+#notif-dot{display:none;width:9px;height:9px;background:var(--red);border-radius:50%;margin-left:4px;animation:blink 1.2s infinite;}
+.nav-links{display:flex;align-items:center;gap:2px;}
+.nav-link{color:var(--text3);text-decoration:none;font-size:12px;font-weight:600;padding:7px 13px;border-radius:20px;transition:all .2s;letter-spacing:.04em;white-space:nowrap;}
+.nav-link:hover{color:#fff;background:rgba(255,255,255,.07);}
+.nav-link.nav-cta{background:var(--red);color:#fff;font-weight:800;margin-left:4px;}
+.nav-link.nav-cta:hover{background:var(--red2);}
+@media(max-width:860px){.nav-links .nav-link:not(.nav-cta){display:none;}}
+@media(max-width:480px){.nav-links{display:none;}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* HERO */
+.hero{min-height:100vh;padding-top:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;z-index:1;}
+.hero-glow{position:absolute;width:600px;height:600px;background:radial-gradient(ellipse,rgba(232,0,10,.18) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+.hero-content{position:relative;z-index:2;padding:20px;max-width:700px;}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(232,0,10,.1);border:1px solid rgba(232,0,10,.25);color:var(--red);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-bottom:24px;opacity:0;animation:up .6s .2s forwards;}
+.hero-h1{font-family:var(--display);font-size:clamp(80px,18vw,160px);line-height:.88;letter-spacing:4px;margin-bottom:10px;opacity:0;animation:heroIn .9s .2s cubic-bezier(.16,1,.3,1) forwards;}
+.hero-h1 em{color:var(--red);font-style:normal;}
+.hero-p{font-size:clamp(14px,2vw,17px);color:var(--text2);max-width:380px;margin:0 auto 36px;line-height:1.65;opacity:0;animation:up .7s .5s forwards;}
+.hero-tagline{font-size:clamp(11px,1.4vw,13px);letter-spacing:.35em;text-transform:uppercase;color:rgba(255,255,255,.28);font-weight:700;margin-bottom:12px;opacity:0;animation:up .6s .45s forwards;}
+.hero-btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;padding:16px 40px;border-radius:50px;font-size:16px;font-weight:800;cursor:pointer;border:none;font-family:var(--font);letter-spacing:.04em;transition:all .2s;opacity:0;animation:up .7s .65s forwards;box-shadow:0 0 50px rgba(232,0,10,.35);}
+.hero-btn:hover{background:var(--red2);transform:translateY(-3px);box-shadow:0 0 70px rgba(232,0,10,.5);}
+.hero-scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);display:flex;flex-direction:column;align-items:center;gap:6px;animation:bounce 2.5s infinite;}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroIn{from{opacity:0;transform:scale(.85);filter:blur(12px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+
+/* CURSOS SECTION */
+#sec-cursos{padding:80px 20px 60px;max-width:1140px;margin:0 auto;position:relative;z-index:1;}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:36px;gap:16px;}
+.sec-title{font-family:var(--display);font-size:clamp(40px,7vw,64px);letter-spacing:2px;line-height:1;}
+.sec-sub{font-size:13px;color:var(--text3);}
+
+/* CURSO CARD */
+.cursos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;overflow:visible;}
+.ccard{
+  background:var(--gray2);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:visible;
+  cursor:pointer;
+  will-change:transform;
+  transform:translateY(0) scale(1);
+  transition:transform .35s cubic-bezier(.34,1.4,.64,1), border-color .25s, box-shadow .25s;
+  position:relative;
+  isolation:isolate;
+}
+.ccard:hover{
+  transform:translateY(-14px) scale(1.06) !important;
+  border-color:rgba(232,0,10,.75) !important;
+  box-shadow:0 40px 80px rgba(0,0,0,.75), 0 0 0 1px rgba(232,0,10,.3), 0 0 80px rgba(232,0,10,.15) !important;
+  z-index:10;
+}
+
+.ccard.fin{opacity:.3;pointer-events:none;filter:grayscale(1);}
+.ccard.fin::after{content:'FINALIZADO';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:36px;letter-spacing:4px;color:rgba(255,255,255,.5);background:rgba(0,0,0,.6);z-index:3;pointer-events:none;}
+.cimg{position:relative;overflow:hidden;background:#0a0a0a;width:100%;padding-bottom:133%;/* 3:4 ratio */}
+.cimg img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(1);width:100%;height:100%;object-fit:contain;object-position:center;background:#0a0a0a;transition:transform .4s cubic-bezier(.34,1.2,.64,1),opacity .3s;}
+.ccard:hover .cimg img{opacity:.92;}
+.cimg-placeholder{position:absolute;inset:0;}
+.cimg-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#0a0a0a 0%,#150505 100%);}
+.cimg-placeholder .icon{font-size:44px;opacity:.2;}
+.cimg-placeholder .brand{font-family:var(--display);font-size:32px;letter-spacing:3px;opacity:.15;}
+.cimg-placeholder .brand em{color:var(--red);font-style:normal;}
+.cbadge{position:absolute;top:12px;left:12px;font-size:10px;font-weight:800;padding:5px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.07em;}
+.cbadge.open{background:var(--red);color:#fff;border:1px solid var(--red2);}
+.cbadge.full{background:rgba(232,0,10,.12);color:#ff4444;border:1px solid rgba(232,0,10,.25);}
+.cbadge.end{background:rgba(80,80,80,.2);color:#555;border:1px solid rgba(80,80,80,.2);}
+.cbadge.ses{background:rgba(90,60,220,.12);color:#a78bfa;border:1px solid rgba(90,60,220,.2);}
+.cbody{padding:18px 18px 20px;border-radius:0 0 var(--radius) var(--radius);background:var(--gray2);}
+.ctitle{font-size:18px;font-weight:800;margin-bottom:6px;line-height:1.3;}
+.cdesc{font-size:13px;color:var(--text2);line-height:1.55;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.cmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text2);background:rgba(255,255,255,.04);padding:5px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.07);}
+.chip.accent{color:var(--red);background:rgba(232,0,10,.07);border-color:rgba(232,0,10,.18);}
+.cfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.cprice{font-family:var(--display);font-size:30px;letter-spacing:1px;color:var(--red);}
+.cprice.free{color:#00d25a;}
+.cbtn{padding:11px 22px;background:var(--red);color:#fff;border:none;border-radius:50px;font-size:13px;font-weight:800;font-family:var(--font);cursor:pointer;transition:all .2s;letter-spacing:.03em;}
+.cbtn:hover{background:var(--red2);}
+.cbtn:disabled{background:var(--gray4);color:var(--text3);cursor:default;}
+
+/* MODAL CENTRADO */
+.moverlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(10px);}
+.mbox{background:var(--gray);border:1px solid var(--border);border-radius:var(--radius);width:100%;max-width:600px;max-height:90vh;overflow-y:auto;padding:32px 32px 40px;position:relative;animation:minIn .22s cubic-bezier(.4,0,.2,1);}
+@keyframes minIn{from{opacity:0;transform:scale(.94) translateY(18px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.mclose{position:absolute;top:16px;right:16px;background:var(--gray3);border:none;color:var(--text2);width:32px;height:32px;border-radius:50%;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.mclose:hover{background:var(--red);color:#fff;}
+.mtitle{font-family:var(--display);font-size:34px;letter-spacing:1px;margin-bottom:4px;}
+.msub{font-size:13px;color:var(--text3);margin-bottom:20px;line-height:1.5;}
+.mlbl{font-size:10px;color:var(--red);text-transform:uppercase;letter-spacing:.14em;font-weight:800;margin:16px 0 8px;}
+
+/* FORMS */
+.finput{width:100%;padding:12px 14px;background:#0d0d0d;border:1.5px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-family:var(--font);font-size:14px;outline:none;margin-bottom:8px;transition:border-color .2s;}
+.finput:focus{border-color:var(--red);}
+.finput::placeholder{color:var(--text3);}
+textarea.finput{resize:vertical;min-height:90px;}
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.fgroup{margin-bottom:8px;}
+.flbl{font-size:11px;color:var(--text3);margin-bottom:4px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;display:block;}
+.btn-main{width:100%;padding:14px;background:var(--red);color:#fff;border:none;border-radius:50px;font-size:15px;font-weight:800;font-family:var(--font);cursor:pointer;letter-spacing:.04em;transition:all .2s;margin-top:10px;}
+.btn-main:hover{background:var(--red2);}
+.btn-out{width:100%;padding:12px;background:transparent;color:var(--text2);border:1.5px solid var(--border);border-radius:50px;font-size:14px;font-family:var(--font);cursor:pointer;margin-top:8px;transition:all .2s;}
+.btn-out:hover{border-color:var(--text2);color:#fff;}
+.tutor-box{background:#1a1500;border:1px solid #3a2f00;border-radius:var(--radius-sm);padding:14px;margin-bottom:8px;}
+
+/* SESIONES */
+.slots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:12px;}
+.slot{padding:10px 6px;border-radius:var(--radius-sm);border:1.5px solid var(--border);text-align:center;cursor:pointer;transition:all .2s;font-size:12px;font-weight:700;}
+.slot.libre{border-color:var(--red2);background:rgba(232,0,10,.08);color:#ff6666;}
+.slot.libre:hover{background:rgba(232,0,10,.18);transform:scale(1.04);color:#fff;}
+.slot.ocupado{border-color:#2a1010;background:rgba(200,0,0,.07);color:#ff5555;cursor:not-allowed;}
+.slot-t{font-size:11px;margin-bottom:2px;}
+.slot-n{font-size:10px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+/* LINKS */
+.ig-link{color:#e1306c;text-decoration:none;font-size:13px;transition:opacity .2s;}
+.ig-link:hover{opacity:.7;}
+.wp-link{color:#25d366;text-decoration:none;}
+.det-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+.det-link{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:50px;font-size:13px;font-weight:700;text-decoration:none;transition:all .2s;}
+.det-link.ig{background:rgba(131,58,180,.12);color:#e1306c;border:1px solid rgba(131,58,180,.2);}
+.det-link.ig:hover{background:rgba(131,58,180,.25);}
+.det-link.wp{background:rgba(37,211,102,.08);color:#25d366;border:1px solid rgba(37,211,102,.2);}
+.det-link.wp:hover{background:rgba(37,211,102,.18);}
+
+/* ADMIN */
+.admin-wrap{max-width:1140px;margin:0 auto;padding:80px 20px 80px;position:relative;z-index:1;min-height:100vh;}
+.admin-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+.admin-title{font-family:var(--display);font-size:42px;letter-spacing:2px;}
+.admin-title em{color:var(--red);font-style:normal;}
+.atabs{display:flex;gap:4px;background:var(--gray2);padding:4px;border-radius:50px;width:fit-content;margin-bottom:24px;}
+.atab{padding:8px 20px;border-radius:50px;font-size:13px;font-weight:700;cursor:pointer;border:none;background:none;color:var(--text3);font-family:var(--font);transition:all .2s;}
+.atab.on{background:var(--red);color:#fff;}
+.acard{background:var(--gray2);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:16px;}
+.acard-title{font-size:10px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.12em;margin-bottom:16px;}
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:680px;}
+th{text-align:left;padding:10px 12px;font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--border);font-weight:800;background:#0d0d0d;}
+td{padding:10px 12px;border-bottom:1px solid #181818;vertical-align:top;}
+tr:hover td{background:rgba(255,255,255,.015);}
+.tdn{font-weight:700;font-size:14px;}
+.tds{font-size:11px;color:var(--text3);margin-top:2px;}
+a.wabtn{display:inline-flex;align-items:center;gap:4px;background:#1a3320;color:#25d366;border:none;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:700;font-family:var(--font);cursor:pointer;text-decoration:none;transition:all .2s;}
+a.wabtn:hover{background:#25d366;color:#000;}
+.bsm{display:inline-flex;align-items:center;gap:3px;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;font-family:var(--font);cursor:pointer;border:none;transition:all .2s;}
+.bsm.bl{background:#1a2a3a;color:#5bc4f5;}
+.bsm.bl:hover{background:#5bc4f5;color:#000;}
+.bsm.gr{background:#1a3a2a;color:#4caf7d;}
+.bsm.gr:hover{background:#4caf7d;color:#000;}
+.bsm.re{background:#3a1010;color:#ff5555;}
+.bsm.re:hover{background:#ff5555;color:#fff;}
+.bsm.wa{background:#1a3320;color:#25d366;}
+.bsm.wa:hover{background:#25d366;color:#000;}
+.ppill{font-size:10px;font-weight:800;padding:3px 9px;border-radius:20px;display:inline-block;}
+.pp-ok{background:#1a3a2a;color:#4caf7d;}
+.pp-pe{background:#3a1010;color:#e05252;}
+.pp-pa{background:#3a2800;color:#f5c842;}
+.admin-ci{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.admin-ci:last-child{border-bottom:none;}
+.admin-ci-info{flex:1;}
+.admin-ci-tit{font-size:14px;font-weight:700;}
+.admin-ci-sub{font-size:11px;color:var(--text3);margin-top:2px;}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#fff;color:#000;padding:14px 28px;border-radius:30px;font-size:14px;font-weight:700;z-index:900;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;box-shadow:0 4px 30px rgba(0,0,0,.5);cursor:pointer;}
+#toast.show{pointer-events:auto;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+footer{border-top:1px solid var(--border);padding:48px 20px;text-align:center;position:relative;z-index:1;}
+.flogo{font-family:var(--display);font-size:52px;letter-spacing:4px;margin-bottom:8px;}
+.flogo em{color:var(--red);font-style:normal;}
+.fsub{font-size:12px;color:var(--text3);margin-bottom:22px;}
+.fwa{display:inline-flex;align-items:center;gap:8px;background:#1a3320;color:#25d366;padding:13px 28px;border-radius:50px;font-size:14px;font-weight:700;text-decoration:none;transition:all .2s;margin-bottom:18px;}
+.fwa:hover{background:#25d366;color:#000;}
+.fcred{font-size:11px;color:var(--text3);}
+.fcred a{display:inline-flex;align-items:center;gap:5px;color:var(--text3);text-decoration:none;border:1px solid var(--border);padding:5px 13px;border-radius:20px;margin-top:8px;transition:all .2s;}
+.fcred a:hover{border-color:#444;color:#fff;}
+
+@media(max-width:600px){.frow2{grid-template-columns:1fr;}.atabs{flex-wrap:wrap;}.admin-ci{flex-wrap:wrap;}}
+.mbox{overscroll-behavior:contain;}
+.admin-wrap{overscroll-behavior:contain;}
+
+/* SERVICIOS CARDS */
+.srv-card{background:var(--gray2);border:1px solid var(--border);border-radius:var(--radius);padding:32px 24px;text-align:center;cursor:pointer;transition:transform .25s cubic-bezier(.4,0,.2,1),border-color .25s,box-shadow .25s;position:relative;overflow:hidden;}
+.srv-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(232,0,10,.12),transparent 70%);opacity:0;transition:opacity .3s;}
+.srv-card:hover{transform:translateY(-6px) scale(1.02);border-color:rgba(232,0,10,.5);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 1px rgba(232,0,10,.15),0 0 40px rgba(232,0,10,.08);}
+.srv-card:hover::before{opacity:1;}
+.srv-icon{font-size:44px;margin-bottom:14px;display:block;transition:transform .3s;}
+.srv-card:hover .srv-icon{transform:scale(1.15) rotate(-4deg);}
+.srv-title{font-family:var(--display);font-size:22px;letter-spacing:1px;margin-bottom:10px;}
+.srv-desc{font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:16px;}
+.srv-cta{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--red);opacity:.7;transition:opacity .2s,gap .2s;}
+.srv-card:hover .srv-cta{opacity:1;gap:10px;}
+
+/* FAQ */
+.faq-item{border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:8px;overflow:hidden;cursor:pointer;transition:border-color .2s;}
+.faq-item:hover{border-color:rgba(232,0,10,.3);}
+.faq-q{padding:16px 18px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:12px;user-select:none;}
+.faq-arrow{font-size:11px;color:var(--text3);transition:transform .25s;flex-shrink:0;}
+.faq-a{padding:0 18px;font-size:14px;color:var(--text2);line-height:1.7;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s;}
+.faq-item.open .faq-a{max-height:200px;padding:0 18px 16px;}
+.faq-item.open .faq-arrow{transform:rotate(180deg);}
+.faq-item.open{border-color:rgba(232,0,10,.4);background:rgba(232,0,10,.03);}
+
+@media(max-width:700px){
+  .grid-2{grid-template-columns:1fr!important;}
+}
+
+/* TABS */
+.tab-pill{background:none;border:none;color:var(--text3);font-family:var(--font);font-size:13px;font-weight:800;letter-spacing:.08em;padding:16px 24px;cursor:pointer;position:relative;transition:color .2s;}
+.tab-pill::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transition:transform .25s;}
+.tab-pill.on{color:#fff;}
+.tab-pill.on::after{transform:scaleX(1);}
+.tab-pill:hover{color:var(--text2);}
+
+/* HERO STATS */
+.hero-stats{display:flex;align-items:center;justify-content:center;gap:0;margin-top:36px;opacity:0;animation:up .7s .8s forwards;}
+.hero-stat{text-align:center;padding:0 32px;}
+.hero-stat-n{font-family:var(--display);font-size:52px;letter-spacing:2px;color:var(--red);line-height:1;}
+.hero-stat-l{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.15em;margin-top:4px;font-weight:700;}
+.hero-stat-sep{width:1px;height:40px;background:rgba(255,255,255,.1);}
+@media(max-width:480px){.hero-stat{padding:0 16px;} .hero-stat-n{font-size:36px;}}
+
+/* CARD HOVER GARANTIZADO */
+.ccard { transition: transform 0.35s cubic-bezier(.34,1.4,.64,1), border-color 0.25s, box-shadow 0.25s !important; will-change: transform; }
+.ccard:hover { transform: translateY(-14px) scale(1.06) !important; z-index: 10 !important; border-color: rgba(232,0,10,.75) !important; box-shadow: 0 40px 80px rgba(0,0,0,.75), 0 0 0 1px rgba(232,0,10,.3), 0 0 80px rgba(232,0,10,.15) !important; }
+#sec-cursos, .cursos-grid { overflow: visible !important; }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div class="grain-overlay"></div>
+<nav class="nav">
+  <a class="nav-logo" id="logo-btn" onclick="handleLogoClick(event)">
+    <div class="logo-mark">
+      <img src="https://i.imgur.com/oZnkCPD.png" alt="Tomauno" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"/>
+    </div>
+    <div>
+      <div class="logo-txt">TOMA<em>UNO</em></div>
+      <div class="logo-sub">Estudio Fotográfico</div>
+    </div>
+  </a>
+  <div class="nav-right" style="display:flex;align-items:center;gap:6px;">
+    <div class="nav-links" id="nav-links">
+      <a href="#sec-cursos" class="nav-link" onclick="navScroll('sec-cursos');return false;">Cursos</a>
+      <a href="#sec-servicios" class="nav-link" onclick="navScroll('sec-servicios');return false;">Servicios</a>
+      <a href="#sec-ubicacion" class="nav-link" onclick="navScroll('sec-ubicacion');return false;">Estudio</a>
+      <a href="#sec-faq" class="nav-link" onclick="navScroll('sec-faq');return false;">Preguntas frecuentes</a>
+      <a href="https://instagram.com/tomaunoestudio" target="_blank" class="nav-link">Instagram</a>
+      <a href="https://wa.me/5493764354522?text=Buenos%20d%C3%ADas%2C%20vengo%20de%20la%20web%20de%20Tomauno%2C%20quisiera%20consultar..." target="_blank" class="nav-link nav-cta">Contacto</a>
+    </div>
+    <span id="notif-dot"></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ Capacitaciones Tomauno</div>
+    <h1 class="hero-h1">TOMA<em>UNO</em></h1>
+    <div class="hero-tagline">Tomauno está con vos</div>
+    <p class="hero-p">Porque cada día es una oportunidad de <strong>crecer</strong>.<br/>Invertir en vos es la decisión más poderosa que podés tomar.</p>
+    <div class="hero-stats" id="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-n" id="stat-cursos">—</div><div class="hero-stat-l">Cursos activos</div></div>
+      <div class="hero-stat-sep"></div>
+      <div class="hero-stat"><div class="hero-stat-n" id="stat-insc">—</div><div class="hero-stat-l">Inscriptos</div></div>
+      <div class="hero-stat-sep"></div>
+      <div class="hero-stat"><div class="hero-stat-n">📍</div><div class="hero-stat-l">Posadas, Misiones</div></div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- CURSOS -->
+<section id="sec-cursos" style="position:relative;z-index:2;overflow:visible;">
+  <div class="sec-head">
+    <div class="sec-title">CURSOS</div>
+    <div class="sec-sub" id="cursos-count"></div>
+  </div>
+  <div class="cursos-grid" id="cursos-grid" ondragover="event.preventDefault()" ondrop="window.dropCard(event)">
+    <div style="color:var(--text3);padding:60px 0;font-size:14px;">Cargando...</div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="sec-servicios" style="position:relative;z-index:2;padding:60px 0;">
+  <div style="max-width:1140px;margin:0 auto;padding:0 20px;">
+  <div class="sec-head">
+    <div class="sec-title">SERVICIOS</div>
+    <div class="sec-sub">Estudio Fotográfico & Modelaje</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;" id="servicios-grid">
+    <div class="srv-card" onclick="window.abrirServicio(0)">
+      <div class="srv-icon">📷</div>
+      <div class="srv-title">SESIONES FOTOGRÁFICAS</div>
+      <div class="srv-desc">Retratos, moda, book de modelos y más. En estudio o locación.</div>
+      <div class="srv-cta">Ver más →</div>
+    </div>
+    <div class="srv-card" onclick="window.abrirServicio(1)">
+      <div class="srv-icon">🎭</div>
+      <div class="srv-title">MODELAJE</div>
+      <div class="srv-desc">Formación y desarrollo para modelos. Book profesional incluido.</div>
+      <div class="srv-cta">Ver más →</div>
+    </div>
+    <div class="srv-card" onclick="window.abrirServicio(2)">
+      <div class="srv-icon">🎓</div>
+      <div class="srv-title">CAPACITACIONES</div>
+      <div class="srv-desc">Workshops y cursos para fotógrafos y modelos de todos los niveles.</div>
+      <div class="srv-cta">Ver más →</div>
+    </div>
+    <div class="srv-card" onclick="window.abrirServicio(3)">
+      <div class="srv-icon">🎬</div>
+      <div class="srv-title">PRODUCCIÓN</div>
+      <div class="srv-desc">Producción audiovisual, video y contenido para redes sociales.</div>
+      <div class="srv-cta">Ver más →</div>
+    </div>
+  </div>
+  <div id="servicios-db-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:16px;"></div>
+  </div><!-- end inner wrap -->
+</section>
+
+<!-- FAQ -->
+<section id="sec-faq" style="position:relative;z-index:2;padding:60px 0;">
+  <div style="max-width:860px;margin:0 auto;padding:0 40px;">
+  <div class="sec-head" style="margin-bottom:32px;">
+    <div class="sec-title">PREGUNTAS FRECUENTES</div>
+  </div>
+  <div id="faq-list">
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">¿Necesito experiencia previa para inscribirme? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">No, nuestros cursos están diseñados para todos los niveles. Cada workshop indica su nivel recomendado en la descripción.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">¿Cómo confirmo mi lugar? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Al completar el formulario de inscripción se envía automáticamente un mensaje a nuestro WhatsApp. Nos contactamos para confirmar disponibilidad y coordinar el pago.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">¿Cuáles son los medios de pago? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Aceptamos transferencia bancaria, Mercado Pago y efectivo. El detalle de pago se coordina por WhatsApp luego de la pre-inscripción.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">¿Qué pasa si no puedo asistir? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Avisanos con 48 hs de anticipación y buscamos la mejor solución. Los pagos pueden acreditarse para futuras actividades según disponibilidad.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">¿Emiten certificado? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Sí, todos nuestros cursos y workshops incluyen certificado digital de participación emitido por Tomauno Estudio.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">¿Puedo inscribir a un menor de edad? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Sí, en el formulario hay un campo especial para menores de 18 años donde se solicita el contacto del tutor o responsable.</div>
+    </div>
+  </div>
+  </div><!-- /max-width -->
+</section>
+
+<!-- UBICACIÓN -->
+<section id="sec-ubicacion" style="position:relative;z-index:2;padding:60px 0;background:rgba(0,0,0,.45);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div style="max-width:1140px;margin:0 auto;padding:0 40px;">
+    <div class="sec-head" style="margin-bottom:32px;">
+      <div class="sec-title">EL ESTUDIO</div>
+      <div class="sec-sub">Pedro Méndez 2069 · Posadas, Misiones</div>
+    </div>
+    <div class="grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+      <div>
+        <div style="background:var(--gray2);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:border-color .25s,box-shadow .25s;" onmouseover="this.style.borderColor='rgba(232,0,10,.4)';this.style.boxShadow='0 8px 30px rgba(0,0,0,.4)'" onmouseout="this.style.borderColor='';this.style.boxShadow=''">
+          <div style="font-family:var(--display);font-size:28px;letter-spacing:1px;margin-bottom:16px;">TOMA<span style="color:var(--red);">UNO</span></div>
+          <div style="font-size:14px;color:var(--text2);line-height:1.8;">
+            <div style="margin-bottom:8px;">📍 Pedro Méndez 2069, Posadas, Misiones</div>
+            <div style="margin-bottom:8px;">📱 <a href="https://wa.me/5493764354522" target="_blank" class="wp-link">+54 9 3764 354522</a></div>
+            <div style="margin-bottom:8px;">📸 <a href="https://instagram.com/tomaunoestudio" target="_blank" class="ig-link">@tomaunoestudio</a></div>
+            <div style="margin-bottom:20px;">📸 <a href="https://instagram.com/tomaunomodels" target="_blank" class="ig-link">@tomaunomodels</a></div>
+          </div>
+          <a href="https://wa.me/5493764354522" target="_blank" class="fwa" style="display:inline-flex;font-size:13px;padding:11px 22px;">💬 Escribinos</a>
+        </div>
+      </div>
+      <div>
+        <div style="border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);height:320px;transition:border-color .25s,box-shadow .25s;" onmouseover="this.style.borderColor='rgba(232,0,10,.4)';this.style.boxShadow='0 8px 30px rgba(0,0,0,.4)'" onmouseout="this.style.borderColor='';this.style.boxShadow=''">
+          <iframe
+            src="https://maps.google.com/maps?q=-27.3671,-55.8962&z=16&output=embed"
+            width="100%" height="100%" style="border:none;display:block;" loading="lazy"
+            allowfullscreen referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <a href="https://maps.app.goo.gl/3KNXZ3oeknREZwM8" target="_blank"
+          style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:var(--text3);text-decoration:none;border:1px solid var(--border);padding:7px 14px;border-radius:20px;transition:all .2s;"
+          onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--text3)'">
+          📍 Abrir en Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+  </div><!-- /max-width -->
+</section>
+
+<footer>
+  <div class="flogo">TOMA<em>UNO</em></div>
+  <div class="fsub">Estudio Fotográfico & Modelaje · Pedro Méndez 2069, Posadas</div>
+  <a href="https://wa.me/5493764354522" target="_blank" class="fwa">💬 Escribinos por WhatsApp</a>
+  <div class="fcred"><a href="https://wa.me/5493764354522" target="_blank">⚡ Realizado por Javier Móttola</a></div>
+</footer>
+
+<!-- ADMIN (oculto) -->
+<div id="admin-section" style="display:none;">
+  <div class="admin-wrap">
+    <div class="admin-header">
+      <div class="admin-title">PANEL <em>ADMIN</em></div>
+      <button onclick="cerrarAdmin()" style="background:var(--gray3);border:none;color:var(--text2);padding:9px 18px;border-radius:20px;cursor:pointer;font-family:var(--font);font-size:13px;font-weight:600;">← Salir</button>
+    </div>
+    <div class="atabs">
+      <button class="atab on" onclick="setAtab('alumnos')">👥 Alumnos</button>
+      <button class="atab" onclick="setAtab('cursos')">📚 Cursos</button>
+      <button class="atab" onclick="setAtab('nuevo')">➕ Nuevo curso</button>
+      <button class="atab" onclick="setAtab('servicios-adm')">🛠️ Servicios</button>
+    </div>
+
+    <!-- ALUMNOS -->
+    <div id="atab-alumnos">
+      <div class="acard">
+        <div class="acard-title">Inscripciones</div>
+        <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;">
+          <select class="finput" id="filtro-curso" style="margin:0;flex:1;max-width:300px;" onchange="renderAlumnos()"><option value="">Todos los cursos</option></select>
+          <button class="bsm bl" onclick="exportarExcel()">📊 Excel</button>
+          <button class="bsm bl" onclick="exportarPDF()">📄 PDF</button>
+          <button class="bsm wa" onclick="abrirGrupoWA()">💬 Grupo WA</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Alumno</th><th>Curso</th><th>Contacto</th><th>Pagos</th><th>$ Estimado</th><th></th></tr></thead>
+            <tbody id="alumnos-tbody"><tr><td colspan="5" style="text-align:center;padding:40px;color:var(--text3);">Sin inscripciones aún</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- CURSOS ADMIN -->
+    <div id="atab-cursos" style="display:none;">
+      <div class="acard">
+        <div class="acard-title">Cursos publicados</div>
+        <div id="admin-cursos-list"></div>
+      </div>
+    </div>
+
+    <!-- SERVICIOS ADMIN -->
+    <div id="atab-servicios-adm" style="display:none;">
+      <div class="acard">
+        <div class="acard-title">Servicios publicados</div>
+        <div id="admin-servicios-list"><div style="color:var(--text3);font-size:13px;">Cargando...</div></div>
+      </div>
+      <div class="acard">
+        <div class="acard-title">+ Nuevo servicio</div>
+        <div class="fgroup"><label class="flbl">Título *</label><input class="finput" id="ns-titulo" placeholder="Ej: Sesión de Book Profesional"/></div>
+        <div class="fgroup"><label class="flbl">Descripción</label><textarea class="finput" id="ns-desc" placeholder="Detallá el servicio..."></textarea></div>
+        <div class="frow2">
+          <div class="fgroup"><label class="flbl">Precio desde ($)</label><input class="finput" id="ns-precio" type="number" placeholder="5000"/></div>
+          <div class="fgroup"><label class="flbl">Ícono (emoji)</label><input class="finput" id="ns-icon" placeholder="📷" maxlength="4"/></div>
+        </div>
+        <div class="fgroup"><label class="flbl">URL imagen</label><input class="finput" id="ns-img" placeholder="https://i.imgur.com/..."/></div>
+        <div class="fgroup"><label class="flbl">Dirección</label>
+          <input class="finput" id="ns-dir" value="Pedro Méndez 2069, Posadas"
+            onfocus="if(this.value===this.defaultValue)this.value=''"
+            onblur="if(!this.value.trim())this.value=this.defaultValue"
+            style="color:var(--text3);" oninput="this.style.color='var(--text)'"/>
+        </div>
+        <div class="frow2">
+          <div class="fgroup"><label class="flbl">Instagram (sin @)</label>
+              <input class="finput" id="ns-ig" value="tomaunomodels"
+                onfocus="if(this.value===this.defaultValue)this.value=''"
+                onblur="if(!this.value.trim())this.value=this.defaultValue"
+                style="color:var(--text3);" oninput="this.style.color='var(--text)'"/>
+            </div>
+          <div class="fgroup"><label class="flbl">WhatsApp</label>
+            <div style="display:flex;gap:6px;">
+              <input class="finput" id="ns-wp" placeholder="3764354522" style="margin:0;"/>
+              <button type="button" onclick="document.getElementById('ns-wp').value='3764354522'" style="background:var(--gray3);border:none;color:var(--text2);border-radius:var(--radius-sm);padding:0 12px;font-size:11px;cursor:pointer;font-family:var(--font);">Mi WA</button>
+            </div>
+          </div>
+        </div>
+        <button class="btn-main" onclick="agregarServicio()">📢 Publicar servicio</button>
+      </div>
+    </div>
+
+    <!-- NUEVO CURSO -->
+    <div id="atab-nuevo" style="display:none;">
+      <div class="acard">
+        <div class="acard-title">Publicar nuevo curso</div>
+        <div class="fgroup">
+          <label class="flbl">Tipo</label>
+          <select class="finput" id="nc-tipo" onchange="toggleTipoConfig()">
+            <option value="curso">Curso / Workshop / Charla</option>
+            <option value="sesiones">Sesiones con turnos (ej: Fotos Polaroid)</option>
+          </select>
+        </div>
+        <div class="fgroup"><label class="flbl">Título *</label><input class="finput" id="nc-titulo" placeholder="Ej: Workshop de Retrato Fotográfico"/></div>
+        <div class="fgroup"><label class="flbl">Descripción</label><textarea class="finput" id="nc-desc" placeholder="Descripción del curso..."></textarea></div>
+        <div class="frow2">
+          <div class="fgroup"><label class="flbl">Costo ($)</label><input class="finput" id="nc-costo" type="number" placeholder="5000"/></div>
+          <div class="fgroup"><label class="flbl">Cupos (0=ilimitado)</label><input class="finput" id="nc-cupos" type="number" placeholder="0"/></div>
+        </div>
+        <div class="frow2">
+          <div class="fgroup"><label class="flbl">Fecha</label><input class="finput" id="nc-fecha" type="date" style="color-scheme:dark"/></div>
+          <div class="fgroup"><label class="flbl">Hora</label><input class="finput" id="nc-hora" placeholder="18:00 a 21:00"/></div>
+        </div>
+        <div class="fgroup"><label class="flbl">Lugar</label>
+          <div style="display:flex;gap:6px;">
+            <input class="finput" id="nc-lugar" placeholder="Tomauno - Pedro Méndez 2069" style="margin:0;"/>
+            <button type="button" onclick="document.getElementById('nc-lugar').value='Tomauno - Pedro Méndez 2069, Posadas'" style="background:var(--gray3);border:none;color:var(--text2);border-radius:var(--radius-sm);padding:0 10px;font-size:10px;cursor:pointer;font-family:var(--font);white-space:nowrap;">📍 Estudio</button>
+          </div>
+        </div>
+        <div class="frow2">
+          <div class="fgroup"><label class="flbl">Instagram (sin @)</label>
+            <div style="display:flex;gap:6px;margin-bottom:8px;">
+              <input class="finput" id="nc-ig" placeholder="tomaunoestudio" style="margin:0;"/>
+              <button type="button" onclick="document.getElementById('nc-ig').value='tomaunoestudio'" style="background:var(--gray3);border:none;color:var(--text2);border-radius:var(--radius-sm);padding:0 10px;font-size:10px;cursor:pointer;white-space:nowrap;font-family:var(--font);">Estudio</button>
+              <button type="button" onclick="document.getElementById('nc-ig').value='tomaunomodels'" style="background:var(--gray3);border:none;color:var(--text2);border-radius:var(--radius-sm);padding:0 10px;font-size:10px;cursor:pointer;white-space:nowrap;font-family:var(--font);">Models</button>
+            </div>
+          </div>
+          <div class="fgroup"><label class="flbl">WhatsApp consultas</label>
+            <div style="display:flex;gap:6px;margin-bottom:8px;">
+              <input class="finput" id="nc-wp" placeholder="3764354522" style="margin:0;"/>
+              <button type="button" onclick="document.getElementById('nc-wp').value='3764354522'" style="background:var(--gray3);border:none;color:var(--text2);border-radius:var(--radius-sm);padding:0 12px;font-size:11px;cursor:pointer;white-space:nowrap;font-family:var(--font);">Mi WA</button>
+            </div>
+          </div>
+        </div>
+        <div class="fgroup">
+          <label class="flbl">Icono (aparece si no hay imagen)</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;" id="icon-picker">
+            📷 📸 🎭 🎓 🎬 ✨ 🎨 💡 🌟 🔥 👗 💄 📐 🎯 🏆
+          </div>
+          <div style="font-size:10px;color:var(--text3);margin-bottom:6px;">Hacé clic en uno → o escribí el tuyo:</div>
+          <input class="finput" id="nc-icon" placeholder="📷" maxlength="4" value="📷"/>
+        </div>
+        <div class="fgroup"><label class="flbl">URL imagen del flyer (imgur, etc.)</label><input class="finput" id="nc-img" placeholder="https://i.imgur.com/xxxxxx.jpg"/></div>
+        <div class="fgroup"><label class="flbl">🔗 Link grupo WhatsApp (opcional — crealo antes en WA)</label><input class="finput" id="nc-grupo-wa" placeholder="https://chat.whatsapp.com/..."/></div>
+        <div class="fgroup">
+          <label class="flbl">Tipo de pago</label>
+          <select class="finput" id="nc-pago-tipo" onchange="toggleMeses()">
+            <option value="unico">Pago único</option>
+            <option value="cuotas">Inscripción + cuotas mensuales</option>
+          </select>
+        </div>
+        <div class="fgroup" id="nc-meses-wrap" style="display:none;">
+          <label class="flbl">Duración en meses (genera las cuotas automáticamente)</label>
+          <input class="finput" id="nc-meses" type="number" placeholder="3" min="1" max="12"/>
+        </div>
+        <!-- CONFIG SESIONES -->
+        <div id="sesiones-config" style="display:none;">
+          <div style="background:#1a0000;border:1px solid #3a0000;border-radius:var(--radius-sm);padding:14px;margin-bottom:8px;">
+            <div style="font-size:12px;color:var(--red);font-weight:800;margin-bottom:10px;">📅 Configuración de turnos</div>
+            <div class="frow2">
+              <div class="fgroup"><label class="flbl">Hora inicio</label><input class="finput" id="nc-h-ini" type="time" value="09:00" style="color-scheme:dark"/></div>
+              <div class="fgroup"><label class="flbl">Hora fin</label><input class="finput" id="nc-h-fin" type="time" value="22:00" style="color-scheme:dark"/></div>
+            </div>
+            <div class="fgroup"><label class="flbl">Duración por sesión (minutos)</label><input class="finput" id="nc-dur" type="number" value="30"/></div>
+          </div>
+        </div>
+        <button class="btn-main" onclick="agregarCurso()">📢 Publicar curso</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="moverlay" class="moverlay" style="display:none;" onclick="if(event.target===this)closeModal()">
+  <div class="mbox">
+    <button class="mclose" onclick="closeModal()">✕</button>
+    <div id="mcontent"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// Funciones globales para nav - deben estar fuera del module
+function navScroll(id) {
+  // Si la sección está oculta (por tabs), mostrarla
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (id === 'sec-servicios') {
+    window._setMainTab && window._setMainTab('servicios');
+  } else if (id === 'sec-cursos') {
+    window._setMainTab && window._setMainTab('cursos');
+  }
+  setTimeout(() => el.scrollIntoView({behavior:'smooth', block:'start'}), 50);
+}
+
+// Navegación con flechas del teclado entre secciones
+const SECTIONS = ['hero','sec-cursos','sec-servicios','sec-faq','sec-ubicacion'];
+let currentSection = 0;
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+  if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+    e.preventDefault();
+    currentSection = Math.min(currentSection + 1, SECTIONS.length - 1);
+    document.getElementById(SECTIONS[currentSection])?.scrollIntoView({behavior:'smooth'});
+  } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+    e.preventDefault();
+    currentSection = Math.max(currentSection - 1, 0);
+    document.getElementById(SECTIONS[currentSection])?.scrollIntoView({behavior:'smooth'});
+  }
+});
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, onValue, update, push, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyBtTGAJ1X3yrvj-Dx-fsNmfe_Zw09yfrZo",
+  authDomain: "medicamentos-8352a.firebaseapp.com",
+  databaseURL: "https://medicamentos-8352a-default-rtdb.firebaseio.com",
+  projectId: "medicamentos-8352a",
+  storageBucket: "medicamentos-8352a.firebasestorage.app",
+  messagingSenderId: "828746191058",
+  appId: "1:828746191058:web:00f74a7502f7ce2121dd0b"
+});
+const db = getDatabase(app);
+
+// ── ADMIN ACCESS ──────────────────────────────────────────────────────────────
+const PIN = '3233';
+let adminOk = false;
+let clicks = 0, clickTimer = null;
+
+window.handleLogoClick = (e) => {
+  e.preventDefault();
+  clicks++;
+  clearTimeout(clickTimer);
+  clickTimer = setTimeout(() => clicks = 0, 2000);
+  if (clicks >= 5) { clicks = 0; adminOk ? toggleAdmin(true) : showPin(); }
+};
+
+function showPin() {
+  document.getElementById('mcontent').innerHTML = `
+    <div class="mtitle" style="margin-bottom:20px;">🔐 ACCESO</div>
+    <label class="flbl">PIN de administrador</label>
+    <input class="finput" id="pin-inp" type="password" placeholder="••••" maxlength="8" onkeydown="if(event.key==='Enter')window.submitPin()" autofocus/>
+    <button class="btn-main" onclick="window.submitPin()">Entrar</button>`;
+  document.getElementById('moverlay').style.display = 'flex';
+}
+
+window.submitPin = () => {
+  if (document.getElementById('pin-inp')?.value === PIN) {
+    adminOk = true; closeModal(); toggleAdmin(true); toast('✅ Bienvenido');
+  } else toast('❌ PIN incorrecto');
+};
+
+function toggleAdmin(show) {
+  document.getElementById('admin-section').style.display = show ? 'block' : 'none';
+  document.getElementById('hero').style.display = show ? 'none' : 'flex';
+  document.getElementById('sec-cursos').style.display = show ? 'none' : 'block';
+  document.getElementById('sec-servicios').style.display = show ? 'none' : 'block';
+  document.getElementById('sec-faq').style.display = show ? 'none' : 'block';
+  document.getElementById('sec-ubicacion').style.display = show ? 'none' : 'block';
+  document.querySelector('footer').style.display = show ? 'none' : 'block';
+  window.scrollTo(0, 0);
+  if (show) {
+    history.pushState({admin:true}, '', '#admin');
+  } else {
+    history.replaceState({}, '', ' ');
+  }
+}
+window.addEventListener('popstate', (e) => {
+  if (document.getElementById('admin-section').style.display !== 'none') {
+    toggleAdmin(false);
+  }
+  if (document.getElementById('moverlay').style.display === 'flex') {
+    closeModal();
+  }
+});
+window.cerrarAdmin = () => toggleAdmin(false);
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+let cursos = {}, inscripciones = {}, prevCount = 0;
+
+onValue(ref(db, 'tomauno/cursos'), s => {
+  cursos = s.exists() ? s.val() : {};
+  renderCursos(); renderAdminCursos(); renderFiltros(); updateStats();
+});
+
+onValue(ref(db, 'tomauno/inscripciones'), s => {
+  inscripciones = s.exists() ? s.val() : {};
+  const c = Object.keys(inscripciones).length;
+  if (c > prevCount && prevCount > 0) {
+    // Encontrar la inscripción más nueva
+    const entries = Object.values(inscripciones);
+    const newest = entries[entries.length - 1];
+    const nombre = newest ? newest.nombre : 'Alguien';
+    const curso = newest ? (newest.cursoTitulo || '') : '';
+    beep();
+    showNotifBanner(nombre, curso);
+    showNotif();
+  }
+  prevCount = c;
+  renderCursos(); renderAlumnos(); renderFiltros(); updateStats();
+});
+
+// Demo curso si BD vacía
+onValue(ref(db, 'tomauno/cursos'), s => {
+  if (!s.exists()) push(ref(db, 'tomauno/cursos'), {
+    tipo:'curso', titulo:'Charla: Reconectá con tu Piel',
+    desc:`✨ Tu piel habla… ¿la estás escuchando? 💭\n\nEspacio pensado para que vuelvas a mirarte con intención, entender lo que tu piel necesita y aprender a cuidarla de forma real y consciente.\n\nSkin Care personalizado, adaptado a vos. Porque no todo lo que ves en redes es para todos.\n\nTambién vamos a derribar la ansiedad por ver resultados inmediatos. Tu piel necesita tiempo, constancia y productos bien elegidos ✨\n\n💰 $5.000 reembolsable en sesión de Tratamiento Facial\n\nCupos limitados. ¡Reservá tu lugar!\n@dermato.rominasuarez · @tomaunomodels`,
+    costo:5000, fecha:'2026-05-22', hora:'9:00 hs',
+    lugar:'Tomauno "Estudio Fotográfico" - Pedro Méndez 2069',
+    ig:'dermato.rominasuarez', wp:'3764883139',
+    cupos:0, pagoTipo:'unico', meses:0, img:'https://i.imgur.com/AiP27Xm.jpeg', tipo:'curso',
+    grupoWA:document.getElementById('nc-grupo-wa')?.value.trim()||'',
+    finalizado:false, oculto:false, creado:Date.now()
+  });
+}, {onlyOnce:true});
+
+// ── RENDER CURSOS ─────────────────────────────────────────────────────────────
+function renderCursos() {
+  const g = document.getElementById('cursos-grid');
+  if (!g) return;
+  const lista = Object.entries(cursos).filter(([,c])=>!c.oculto).sort((a,b)=>{
+    if(a[1].finalizado && !b[1].finalizado) return 1;
+    if(!a[1].finalizado && b[1].finalizado) return -1;
+    return (b[1].creado||0)-(a[1].creado||0);
+  });
+  document.getElementById('cursos-count').textContent = lista.length + ' curso' + (lista.length!==1?'s':'');
+  if (!lista.length) { g.innerHTML='<div style="color:var(--text3);padding:60px 0;text-align:center;font-size:14px;">No hay cursos publicados aún</div>'; return; }
+  g.innerHTML = lista.map(([k,c],i)=>{
+    const insc = Object.values(inscripciones).filter(x=>x.cursoId===k).length;
+    const full = c.cupos>0 && insc>=c.cupos;
+    const ses = c.tipo==='sesiones';
+    return `<div class="ccard${c.finalizado?' fin':''}" style="animation:up .45s ${i*.07}s both;cursor:grab;" draggable="true" data-id="${k}" ondragstart="window.dragStart(event,'${k}')" onclick="abrirDetalle('${k}')">
+      <div class="cimg">
+        ${c.img
+          ? `<img src="${c.img}" alt="${c.titulo}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="cimg-placeholder" style="display:none"><span class="icon">📷</span><span class="brand">TOMA<em>UNO</em></span></div>`
+          : `<div class="cimg-placeholder"><span class="icon">${c.icon||'📷'}</span><span class="brand">TOMA<em>UNO</em></span></div>`}
+        <span class="cbadge ${c.finalizado?'end':full?'full':ses?'ses':'open'}">${c.finalizado?'🏁 Finalizado':full?'🔴 Sin cupos':ses?('📅 Turnos · '+insc):('✦ Activo')}</span>
+      </div>
+      <div class="cbody">
+        <div class="ctitle">${c.titulo}</div>
+        <div class="cdesc">${(c.desc||'').replace(/\n/g,' ')}</div>
+        <div class="cmeta">
+          ${c.fecha?`<span class="chip">📅 ${fFecha(c.fecha)}</span>`:''}
+          ${c.hora?`<span class="chip">⏰ ${c.hora}</span>`:''}
+          ${c.lugar?`<span class="chip">📍 ${c.lugar.split('-')[0].trim()}</span>`:''}
+          <span class="chip ${full?'accent':''}">👥 ${insc} inscripto${insc!==1?'s':''} ${c.cupos>0?'/ '+c.cupos:''}</span>
+        </div>
+        <div class="cfoot">
+          <div class="cprice${!c.costo?' free':''}">${c.costo?'$ '+Number(c.costo).toLocaleString('es-AR'):'GRATIS'}</div>
+          <button class="cbtn" ${c.finalizado||full?'disabled':''} onclick="event.stopPropagation();${ses?`abrirSesiones('${k}')`:`abrirInscripcion('${k}')`}">
+            ${c.finalizado?'Finalizado':full?'Sin cupos':ses?'📅 Elegir turno':'✍️ Inscribirme'}
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── DETALLE ───────────────────────────────────────────────────────────────────
+window.abrirDetalle = (id) => {
+  const c = cursos[id]; if(!c) return;
+  const insc = Object.values(inscripciones).filter(x=>x.cursoId===id).length;
+  const full = c.cupos>0 && insc>=c.cupos;
+  const ses = c.tipo==='sesiones';
+  document.getElementById('mcontent').innerHTML = `
+    ${c.img?`<img src="${c.img}" style="width:100%;border-radius:var(--radius-sm);margin-bottom:16px;max-height:420px;object-fit:contain;background:#0a0a0a;display:block;" onerror="this.style.display='none'"/>`:''}
+    <div class="mtitle">${c.titulo}</div>
+    <div class="msub">${insc} inscripto${insc!==1?'s':''}${c.cupos>0?' · '+(c.cupos-insc)+' cupos restantes':''}</div>
+    <div class="cmeta" style="margin-bottom:18px;">
+      ${c.fecha?`<span class="chip">📅 ${fFecha(c.fecha)}</span>`:''}
+      ${c.hora?`<span class="chip">⏰ ${c.hora}</span>`:''}
+      ${c.lugar?`<span class="chip">📍 ${c.lugar}</span>`:''}
+      ${c.costo?`<span class="chip accent">💰 $ ${Number(c.costo).toLocaleString('es-AR')}</span>`:''}
+    </div>
+    <div style="font-size:14px;color:var(--text2);line-height:1.7;white-space:pre-line;margin-bottom:14px;">${c.desc||''}</div>
+    <div class="det-links">
+      ${c.ig?`<a href="https://instagram.com/${c.ig}" target="_blank" class="det-link ig">📸 @${c.ig}</a>`:''}
+      ${c.wp?`<a href="https://wa.me/549${c.wp.replace(/\D/g,'')}" target="_blank" class="det-link wp">💬 ${c.wp}</a>`:''}
+    </div>
+    ${!c.finalizado&&!full?`<button class="btn-main" onclick="${ses?`abrirSesiones('${id}')`:`abrirInscripcion('${id}')`}">${ses?'📅 Elegir mi turno':'✍️ Quiero inscribirme'}</button>`:''}
+    <button class="btn-out" onclick="closeModal()">Cerrar</button>`;
+  openModal();
+};
+
+// ── INSCRIPCION ───────────────────────────────────────────────────────────────
+window.abrirInscripcion = (id) => {
+  const c = cursos[id]; if(!c) return;
+  document.getElementById('mcontent').innerHTML = `
+    <div class="mtitle">INSCRIPCIÓN</div>
+    <div class="msub">${c.titulo}${c.fecha?' · '+fFecha(c.fecha):''}</div>
+    <div class="mlbl">Datos personales</div>
+    <input class="finput" id="f-nom" placeholder="Nombre y apellido *"/>
+    <div class="frow2">
+      <input class="finput" id="f-dni" placeholder="DNI *" type="number"/>
+      <input class="finput" id="f-edad" placeholder="Edad *" type="number" oninput="window.chkMenor()"/>
+    </div>
+    <input class="finput" id="f-ig" placeholder="Usuario Instagram (sin @) *"/>
+    <input class="finput" id="f-wp" placeholder="WhatsApp * ej: 3764123456" type="tel"/>
+    <div class="frow2" style="gap:8px;">
+      <input class="finput" id="f-altura" placeholder="Altura (ej: 1,62)" style="margin:0;"/>
+      <input class="finput" id="f-medidas" placeholder="Medidas (ej: 78/59/79)" style="margin:0;"/>
+    </div>
+    <div style="font-size:10px;color:var(--text3);margin-top:2px;">Altura y medidas opcionales — para cursos de modelaje</div>
+    <div id="tutor-box" style="display:none;">
+      <div class="mlbl" style="color:#f5c842;">⚠️ Menor de edad — Datos del tutor/a</div>
+      <div class="tutor-box">
+        <input class="finput" id="f-tnombre" placeholder="Nombre del tutor/a"/>
+        <input class="finput" id="f-twp" placeholder="WhatsApp del tutor/a *" type="tel"/>
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--text3);margin:4px 0 12px;">* Campos obligatorios</div>
+    <button class="btn-main" onclick="window.confirmarInsc('${id}')">✅ Confirmar inscripción</button>
+    <button class="btn-out" onclick="closeModal()">Cancelar</button>`;
+  openModal();
+};
+
+window.chkMenor = () => {
+  const e = parseInt(document.getElementById('f-edad')?.value)||0;
+  const b = document.getElementById('tutor-box');
+  if (b) b.style.display = e>0&&e<18 ? 'block':'none';
+};
+
+window.confirmarInsc = async (id) => {
+  const nom = document.getElementById('f-nom')?.value.trim();
+  const dni = document.getElementById('f-dni')?.value.trim();
+  const edad = parseInt(document.getElementById('f-edad')?.value)||0;
+  const ig = document.getElementById('f-ig')?.value.trim();
+  const wp = document.getElementById('f-wp')?.value.trim();
+  const tn = document.getElementById('f-tnombre')?.value.trim()||'';
+  const twp = document.getElementById('f-twp')?.value.trim()||'';
+  if (!nom) { toast('⚠️ El nombre es obligatorio', true); return; }
+  if (!wp) { toast('⚠️ El número de celular es obligatorio', true); return; }
+  if (!dni||!edad||!ig) { toast('⚠️ Completá todos los campos', true); return; }
+  if (edad<18&&!twp) { toast('⚠️ Ingresá el WP del tutor', true); return; }
+  const c = cursos[id];
+  await push(ref(db,'tomauno/inscripciones'), {
+    cursoId:id, cursoTitulo:c.titulo, nombre:nom, dni, edad, ig, wp,
+    tutorNombre:tn||null, tutorWp:twp||null,
+    altura: document.getElementById('f-altura')?.value.trim() || '',
+    medidas: document.getElementById('f-medidas')?.value.trim() || '',
+    fecha:new Date().toLocaleDateString('es-AR'),
+    hora:new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}),
+    pagos: genPagos(c)
+  });
+  const altura = document.getElementById('f-altura')?.value.trim() || '';
+  const medidas = document.getElementById('f-medidas')?.value.trim() || '';
+  const waText = [
+    '🔴 NUEVA PRE-INSCRIPCIÓN',
+    '📚 Curso: ' + c.titulo + (c.fecha ? ' - ' + fFecha(c.fecha) : '') + (c.hora ? ' ' + c.hora : ''),
+    '👤 Nombre: ' + nom,
+    '📄 DNI: ' + dni,
+    '🎂 Edad: ' + edad,
+  ];
+  if (altura) waText.push('📏 Altura: ' + altura);
+  if (medidas) waText.push('📐 Medidas: ' + medidas);
+  waText.push('📸 IG: ' + ig);
+  waText.push('📱 WP Alumno: ' + wp);
+  if (twp) waText.push('👨‍👩‍👧 WP Tutor: ' + twp);
+  window.open('https://wa.me/5493764354522?text=' + waText.map(l=>encodeURIComponent(l)).join('%0A'), '_blank');
+  closeModal();
+  toast('✅ ¡Inscripción enviada! Te contactamos pronto 🎉');
+};
+
+function genPagos(c) {
+  if (c.pagoTipo==='cuotas'&&c.meses>0) {
+    const mm=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+    const n=new Date(); const p=[{label:'Inscripción',estado:'pendiente',monto:'',nota:''}];
+    for(let i=0;i<c.meses;i++){const d=new Date(n.getFullYear(),n.getMonth()+i,1);p.push({label:mm[d.getMonth()]+' '+d.getFullYear(),estado:'pendiente',monto:'',nota:''});}
+    return p;
+  }
+  return [{label:'Pago único',estado:'pendiente',monto:'',nota:''}];
+}
+
+// ── SESIONES / TURNOS ─────────────────────────────────────────────────────────
+window.abrirSesiones = (id) => {
+  const c = cursos[id]; if(!c) return;
+  const slots = genSlots(c);
+  const ocup = Object.values(inscripciones).filter(i=>i.cursoId===id&&i.turno);
+  document.getElementById('mcontent').innerHTML = `
+    <div class="mtitle">ELEGÍ TU TURNO</div>
+    <div class="msub">${c.titulo}${c.fecha?' · '+fFecha(c.fecha):''}</div>
+    <div class="slots-grid">
+      ${slots.map(s=>{
+        const q=ocup.find(i=>i.turno===s);
+        return `<div class="slot ${q?'ocupado':'libre'}" onclick="${q?'':'window.selTurno(\''+id+'\',\''+s+'\')'}">
+          <div class="slot-t">${s}</div>
+          <div class="slot-n">${q?q.nombre.split(' ')[0]:'Libre'}</div>
+        </div>`;
+      }).join('')}
+    </div>
+    <button class="btn-out" style="margin-top:16px;" onclick="closeModal()">Cancelar</button>`;
+  openModal();
+};
+
+window.selTurno = (id,turno) => {
+  const c = cursos[id];
+  document.getElementById('mcontent').innerHTML = `
+    <div class="mtitle">RESERVAR TURNO</div>
+    <div class="msub">${c.titulo} · <strong style="color:var(--red);">${turno}</strong></div>
+    <div class="mlbl">Tus datos</div>
+    <input class="finput" id="f-nom" placeholder="Nombre y apellido *"/>
+    <div class="frow2">
+      <input class="finput" id="f-dni" placeholder="DNI *" type="number"/>
+      <input class="finput" id="f-edad" placeholder="Edad *" type="number" oninput="window.chkMenor()"/>
+    </div>
+    <input class="finput" id="f-ig" placeholder="Instagram (sin @) *"/>
+    <input class="finput" id="f-wp" placeholder="WhatsApp * ej: 3764123456" type="tel"/>
+    <div id="tutor-box" style="display:none;">
+      <div class="mlbl" style="color:#f5c842;">⚠️ Menor de edad</div>
+      <div class="tutor-box"><input class="finput" id="f-tnombre" placeholder="Nombre tutor/a"/><input class="finput" id="f-twp" placeholder="WP tutor/a *" type="tel"/></div>
+    </div>
+    <button class="btn-main" onclick="window.confirmarTurno('${id}','${turno}')">✅ Confirmar turno ${turno}</button>
+    <button class="btn-out" onclick="window.abrirSesiones('${id}')">← Volver</button>`;
+};
+
+window.confirmarTurno = async (id,turno) => {
+  const nom=document.getElementById('f-nom')?.value.trim();
+  const dni=document.getElementById('f-dni')?.value.trim();
+  const edad=parseInt(document.getElementById('f-edad')?.value)||0;
+  const ig=document.getElementById('f-ig')?.value.trim();
+  const wp=document.getElementById('f-wp')?.value.trim();
+  const twp=document.getElementById('f-twp')?.value.trim()||'';
+  if(!nom){toast('⚠️ El nombre es obligatorio', true);return;}
+  if(!wp){toast('⚠️ El número de celular es obligatorio', true);return;}
+  if(!dni||!edad||!ig){toast('⚠️ Completá todos los campos', true);return;}
+  if(edad<18&&!twp){toast('⚠️ Ingresá el WP del tutor', true);return;}
+  if(Object.values(inscripciones).find(i=>i.cursoId===id&&i.turno===turno)){toast('⚠️ Ese turno ya fue tomado, elegí otro', true);abrirSesiones(id);return;}
+  const c=cursos[id];
+  await push(ref(db,'tomauno/inscripciones'),{
+    cursoId:id,cursoTitulo:c.titulo,nombre:nom,dni,edad,ig,wp,tutorWp:twp||null,turno,
+    fecha:new Date().toLocaleDateString('es-AR'),
+    hora:new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}),
+    pagos:[{label:'Pago único',estado:'pendiente',monto:'',nota:''}]
+  });
+  const tText = [
+    '📅 NUEVO TURNO RESERVADO',
+    '📸 Sesión: ' + c.titulo + (c.fecha ? ' - ' + fFecha(c.fecha) : ''),
+    '⏰ Turno: ' + turno,
+    '👤 Nombre: ' + nom,
+    '🎂 Edad: ' + edad,
+    '📸 IG: ' + ig,
+    '📱 WP Alumno: ' + wp,
+  ];
+  if (twp) tText.push('👨‍👩‍👧 WP Tutor: ' + twp);
+  window.open('https://wa.me/5493764354522?text=' + tText.map(l=>encodeURIComponent(l)).join('%0A'), '_blank');
+  closeModal();
+  toast(`✅ Turno ${turno} reservado!`);
+};
+
+function genSlots(c) {
+  const sl=[];
+  const [hi,mi]=(c.horaInicio||'09:00').split(':').map(Number);
+  const [hf,mf]=(c.horaFin||'22:00').split(':').map(Number);
+  const dur=parseInt(c.duracion)||30;
+  let cur=hi*60+mi; const fin=hf*60+mf;
+  while(cur+dur<=fin){
+    const h=String(Math.floor(cur/60)).padStart(2,'0'),m=String(cur%60).padStart(2,'0');
+    const h2=String(Math.floor((cur+dur)/60)).padStart(2,'0'),m2=String((cur+dur)%60).padStart(2,'0');
+    sl.push(`${h}:${m}-${h2}:${m2}`);
+    cur+=dur;
+  }
+  return sl;
+}
+
+// ── ADMIN TABS ────────────────────────────────────────────────────────────────
+window.setAtab = (tab) => {
+  ['alumnos','cursos','nuevo','servicios-adm'].forEach(t=>{
+    document.getElementById(`atab-${t}`).style.display=t===tab?'block':'none';
+  });
+  document.querySelectorAll('.atab').forEach((b,i)=>b.classList.toggle('on',['alumnos','cursos','nuevo','servicios-adm'][i]===tab));
+};
+
+// Icon picker
+document.addEventListener('click', e => {
+  if (e.target.closest('#icon-picker')) {
+    const txt = e.target.textContent.trim();
+    if (txt.length <= 4 && txt.trim().length > 0) {
+      const inp = document.getElementById('nc-icon');
+      if (inp) inp.value = txt;
+    }
+  }
+});
+
+window.toggleTipoConfig = () => {
+  document.getElementById('sesiones-config').style.display = document.getElementById('nc-tipo')?.value==='sesiones'?'block':'none';
+};
+window.toggleMeses = () => {
+  document.getElementById('nc-meses-wrap').style.display = document.getElementById('nc-pago-tipo')?.value==='cuotas'?'block':'none';
+};
+
+// ── AGREGAR CURSO ─────────────────────────────────────────────────────────────
+window.agregarCurso = async () => {
+  const titulo = document.getElementById('nc-titulo')?.value.trim();
+  if(!titulo){toast('⚠️ El título es obligatorio', true);return;}
+  const tipo=document.getElementById('nc-tipo')?.value||'curso';
+  const pagoTipo=document.getElementById('nc-pago-tipo')?.value||'unico';
+  await push(ref(db,'tomauno/cursos'),{
+    tipo, titulo,
+    desc:document.getElementById('nc-desc')?.value.trim()||'',
+    costo:parseInt(document.getElementById('nc-costo')?.value)||0,
+    fecha:document.getElementById('nc-fecha')?.value||'',
+    hora:document.getElementById('nc-hora')?.value.trim()||'',
+    lugar:document.getElementById('nc-lugar')?.value.trim()||'',
+    ig:document.getElementById('nc-ig')?.value.trim()||'',
+    wp:document.getElementById('nc-wp')?.value.trim()||'',
+    cupos:parseInt(document.getElementById('nc-cupos')?.value)||0,
+    pagoTipo,
+    meses:pagoTipo==='cuotas'?parseInt(document.getElementById('nc-meses')?.value)||0:0,
+    icon:document.getElementById('nc-icon')?.value.trim()||'📷',
+    img:document.getElementById('nc-img')?.value.trim()||'',
+    horaInicio:document.getElementById('nc-h-ini')?.value||'09:00',
+    horaFin:document.getElementById('nc-h-fin')?.value||'22:00',
+    duracion:parseInt(document.getElementById('nc-dur')?.value)||30,
+    grupoWA:document.getElementById('nc-grupo-wa')?.value.trim()||'',
+    finalizado:false, oculto:false, creado:Date.now()
+  });
+  ['nc-titulo','nc-desc','nc-costo','nc-cupos','nc-fecha','nc-hora','nc-lugar','nc-ig','nc-wp','nc-img','nc-meses','nc-grupo-wa','nc-icon'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  toast('✅ Curso publicado');
+  setAtab('cursos');
+};
+
+
+window.editCurso = (id) => {
+  const c = cursos[id]; if (!c) return;
+  document.getElementById('mcontent').innerHTML = `
+    <div class="mtitle">EDITAR CURSO</div>
+    <div class="msub" style="margin-bottom:16px;">Modificá los datos y guardá</div>
+    <label class="flbl">Título</label>
+    <input class="finput" id="ec-titulo" value="${(c.titulo||'').replace(/"/g,'&quot;')}"/>
+    <label class="flbl">Descripción</label>
+    <textarea class="finput" id="ec-desc" rows="5">${c.desc||''}</textarea>
+    <div class="frow2">
+      <div><label class="flbl">Costo ($)</label><input class="finput" id="ec-costo" type="number" value="${c.costo||''}"/></div>
+      <div><label class="flbl">Cupos (0=ilimitado)</label><input class="finput" id="ec-cupos" type="number" value="${c.cupos||0}"/></div>
+    </div>
+    <div class="frow2">
+      <div><label class="flbl">Fecha</label><input class="finput" id="ec-fecha" type="date" value="${c.fecha||''}" style="color-scheme:dark"/></div>
+      <div><label class="flbl">Hora</label><input class="finput" id="ec-hora" value="${c.hora||''}"/></div>
+    </div>
+    <label class="flbl">Lugar</label>
+    <input class="finput" id="ec-lugar" value="${(c.lugar||'').replace(/"/g,'&quot;')}"/>
+    <div class="frow2">
+      <div><label class="flbl">Instagram (sin @)</label><input class="finput" id="ec-ig" value="${c.ig||''}"/></div>
+      <div><label class="flbl">WhatsApp consultas</label><input class="finput" id="ec-wp" value="${c.wp||''}"/></div>
+    </div>
+    <label class="flbl">URL imagen del flyer</label>
+    <input class="finput" id="ec-img" value="${c.img||''}" placeholder="https://i.imgur.com/..."/>
+    <label class="flbl">Tipo de pago</label>
+    <select class="finput" id="ec-pago-tipo">
+      <option value="unico" ${(c.pagoTipo||'unico')==='unico'?'selected':''}>Pago único</option>
+      <option value="cuotas" ${c.pagoTipo==='cuotas'?'selected':''}>Inscripción + cuotas</option>
+    </select>
+    <label class="flbl">Duración en meses (solo si es por cuotas)</label>
+    <input class="finput" id="ec-meses" type="number" value="${c.meses||0}" placeholder="0"/>
+    <button class="btn-main" onclick="window.guardarEdit('${id}')">💾 Guardar cambios</button>
+    <button class="btn-out" onclick="closeModal()">Cancelar</button>`;
+  openModal();
+};
+
+window.guardarEdit = async (id) => {
+  const titulo = document.getElementById('ec-titulo')?.value.trim();
+  if (!titulo) { toast('⚠️ El título es obligatorio', true); return; }
+  await update(ref(db, 'tomauno/cursos/' + id), {
+    titulo,
+    desc: document.getElementById('ec-desc')?.value.trim() || '',
+    costo: parseInt(document.getElementById('ec-costo')?.value) || 0,
+    cupos: parseInt(document.getElementById('ec-cupos')?.value) || 0,
+    fecha: document.getElementById('ec-fecha')?.value || '',
+    hora: document.getElementById('ec-hora')?.value.trim() || '',
+    lugar: document.getElementById('ec-lugar')?.value.trim() || '',
+    ig: document.getElementById('ec-ig')?.value.trim() || '',
+    wp: document.getElementById('ec-wp')?.value.trim() || '',
+    img: document.getElementById('ec-img')?.value.trim() || '',
+    pagoTipo: document.getElementById('ec-pago-tipo')?.value || 'unico',
+    meses: parseInt(document.getElementById('ec-meses')?.value) || 0,
+  });
+  closeModal();
+  toast('✅ Curso actualizado');
+};
+
+function renderAdminCursos() {
+  const w=document.getElementById('admin-cursos-list'); if(!w) return;
+  const lista=Object.entries(cursos).sort((a,b)=>(b[1].creado||0)-(a[1].creado||0));
+  if(!lista.length){w.innerHTML='<div style="color:var(--text3);font-size:13px;">Sin cursos</div>';return;}
+  w.innerHTML=lista.map(([k,c],idx)=>{
+    const n=Object.values(inscripciones).filter(i=>i.cursoId===k).length;
+    return `<div class="admin-ci">
+      <div class="admin-ci-info">
+        <div class="admin-ci-tit" style="${c.finalizado?'text-decoration:line-through;opacity:.4':''}"><span style="color:var(--text3);font-size:12px;font-weight:700;margin-right:6px;">#${idx+1}</span>${c.titulo}</div>
+        <div class="admin-ci-sub">${c.fecha?fFecha(c.fecha):'Sin fecha'} · ${n} inscripto${n!==1?'s':''} · ${c.oculto?'🙈 Oculto':'👁️ Visible'}${c.grupoWA?` · <a href='${c.grupoWA}' target='_blank' style='color:#25d366;text-decoration:none;'>💬 Grupo WA</a>`:''}</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+        <button class="bsm gr" onclick="window.editCurso('${k}')">✏️ Editar</button>
+        <button class="bsm ${c.finalizado?'gr':'bl'}" onclick="window.togFin('${k}',${!c.finalizado})">${c.finalizado?'✅ Reactivar':'🏁 Finalizar'}</button>
+        <button class="bsm ${c.oculto?'gr':'bl'}" onclick="window.togOc('${k}',${!c.oculto})">${c.oculto?'👁️ Mostrar':'🙈 Ocultar'}</button>
+        <button class="bsm re" onclick="window.delCurso('${k}')">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+window.togFin = async (id,v) => { await update(ref(db,'tomauno/cursos/'+id),{finalizado:v}); };
+window.togOc = async (id,v) => { await update(ref(db,'tomauno/cursos/'+id),{oculto:v}); };
+window.delCurso = async (id) => {
+  showConfirm('¿Eliminar este curso permanentemente? No se puede deshacer.', async () => {
+    await remove(ref(db,'tomauno/cursos/'+id)); toast('🗑️ Curso eliminado', true);
+  });
+};
+
+// ── ALUMNOS ───────────────────────────────────────────────────────────────────
+function renderFiltros() {
+  const s=document.getElementById('filtro-curso'); if(!s) return;
+  const cur=s.value;
+  s.innerHTML='<option value="">Todos los cursos</option>'+
+    Object.entries(cursos).sort((a,b)=>(b[1].creado||0)-(a[1].creado||0))
+      .map(([k,c])=>`<option value="${k}" ${k===cur?'selected':''}>${c.titulo}</option>`).join('');
+}
+
+window.renderAlumnos = () => {
+  const tb=document.getElementById('alumnos-tbody'); if(!tb) return;
+  const filtro=document.getElementById('filtro-curso')?.value||'';
+  let lista=Object.entries(inscripciones).sort((a,b)=>((b[1].fecha||'')>(a[1].fecha||''))?1:-1);
+  if(filtro) lista=lista.filter(([,i])=>i.cursoId===filtro);
+  if(!lista.length){tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:40px;color:var(--text3);">Sin inscripciones</td></tr>';return;}
+  const totPagadas = lista.reduce((a,[,i])=>a+(i.pagos||[]).filter(p=>p.estado==='pagado').length,0);
+  const totParcial = lista.reduce((a,[,i])=>a+(i.pagos||[]).filter(p=>p.estado==='parcial').length,0);
+  const totPend = lista.reduce((a,[,i])=>a+(i.pagos||[]).filter(p=>p.estado==='pendiente').length,0);
+  tb.innerHTML=lista.map(([k,i],idx)=>{
+    const pagos=i.pagos||[{label:'Pago único',estado:'pendiente'}];
+    const ph=`<div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;">
+      ${pagos.map((p,pidx)=>`
+        <div style="display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.04);border-radius:20px;padding:2px 2px 2px 8px;border:1px solid rgba(255,255,255,.08);">
+          <span style="font-size:10px;font-weight:700;white-space:nowrap;">${p.label}</span>
+          <select style="background:transparent;border:none;color:${p.estado==='pagado'?'#4caf7d':p.estado==='parcial'?'#f5c842':'#e05252'};font-size:10px;font-weight:700;cursor:pointer;padding:2px;font-family:var(--font);outline:none;" onchange="window.updPago('${k}',${pidx},this.value)">
+            <option value="pendiente" ${p.estado==='pendiente'?'selected':''} style="background:#111;color:#e05252;">Pendiente</option>
+            <option value="parcial" ${p.estado==='parcial'?'selected':''} style="background:#111;color:#f5c842;">Parcial</option>
+            <option value="pagado" ${p.estado==='pagado'?'selected':''} style="background:#111;color:#4caf7d;">✓ Pagado</option>
+          </select>
+        </div>`).join('')}
+      <button class="bsm bl" style="font-size:9px;padding:3px 8px;" onclick="window.addCuota('${k}')">+</button>
+    </div>`;
+    return `<tr>
+      <td>
+        <div class="tdn"><span style="color:var(--text3);font-size:12px;font-weight:700;margin-right:6px;">#${idx+1}</span>${i.nombre}</div>
+        <div class="tds">DNI ${i.dni} · ${i.edad} años</div>
+        ${i.ig?`<a href="https://instagram.com/${i.ig}" target="_blank" class="ig-link">@${i.ig}</a>`:''}
+        ${i.turno?`<div class="tds" style="color:var(--red);">⏰ ${i.turno}</div>`:''}
+      </td>
+      <td><div class="tds" style="color:#fff;font-weight:600;">${i.cursoTitulo||''}</div><div class="tds">${i.fecha||''}</div></td>
+      <td>
+        <a href="https://wa.me/549${(i.wp||'').replace(/\D/g,'')}" target="_blank" class="wabtn">💬 ${i.wp}</a>
+        ${i.tutorWp?`<div style="margin-top:4px;"><a href="https://wa.me/549${i.tutorWp.replace(/\D/g,'')}" target="_blank" class="wabtn" style="font-size:10px;">👨‍👩‍👧 Tutor</a></div>`:''}
+      </td>
+      <td>${ph}</td>
+      <td style="font-family:var(--display);font-size:16px;color:var(--red);white-space:nowrap;">
+        ${(()=>{const cur=cursos[i.cursoId];if(!cur)return '-';const tot=(i.pagos||[]).reduce((a,p)=>a+(parseFloat(p.monto)||cur.costo||0),0);return tot>0?'$ '+tot.toLocaleString('es-AR'):cur.costo?'$ '+Number(cur.costo).toLocaleString('es-AR'):'-';})()}
+      </td>
+      <td><button class="bsm re" onclick="window.delInsc('${k}')">🗑️</button></td>
+    </tr>`;
+  }).join('') +
+    `<tr style="background:#0d0d0d;border-top:2px solid var(--red);">
+      <td colspan="2" style="font-size:12px;color:var(--text3);font-weight:700;padding:12px;">
+        📊 ${lista.length} inscripto${lista.length!==1?'s':''}
+      </td>
+      <td style="font-size:12px;padding:12px;">
+        <span class="ppill pp-ok">✅ ${totPagadas} cuota${totPagadas!==1?'s':''} pagas</span>
+        <span class="ppill pp-pa" style="margin-left:4px;">⚡ ${totParcial} parcial${totParcial!==1?'es':''}</span>
+        <span class="ppill pp-pe" style="margin-left:4px;">⏳ ${totPend} pendiente${totPend!==1?'s':''}</span>
+      </td>
+      <td style="padding:12px;">
+        <div style="font-size:10px;color:var(--text3);margin-bottom:2px;">Total por cobrar</div>
+        <div style="font-family:var(--display);font-size:20px;color:var(--red);">$ ${lista.reduce((a,[,i])=>{const cur=cursos[i.cursoId];const pagosI=i.pagos||[];const cuotasPend=pagosI.filter(p=>p.estado!=='pagado').length;const valorCuota=cur&&cur.costo?cur.costo:0;return a+(cuotasPend*valorCuota);},0).toLocaleString('es-AR')}</div>
+      </td>
+      <td style="padding:12px;">
+        <div style="font-size:10px;color:var(--text3);margin-bottom:2px;">Total cobrado</div>
+        <div style="font-family:var(--display);font-size:20px;color:#4caf7d;">$ ${lista.reduce((a,[,i])=>{const cur=cursos[i.cursoId];const pagosI=i.pagos||[];const cuotasPag=pagosI.filter(p=>p.estado==='pagado').length;const valorCuota=cur&&cur.costo?cur.costo:0;return a+(cuotasPag*valorCuota);},0).toLocaleString('es-AR')}</div>
+      </td>
+    </tr>`;
+};
+
+window.updPago = async (id,idx,estado) => {
+  const insc=inscripciones[id]; if(!insc) return;
+  const pagos=[...(insc.pagos||[])];
+  pagos[idx]={...pagos[idx],estado};
+  await update(ref(db,'tomauno/inscripciones/'+id),{pagos});
+  toast('💰 Pago actualizado', true);
+};
+
+window.addCuota = (id) => {
+  showPrompt('Nombre de la cuota (ej: Mayo 2026):', async (label) => {
+    if (!label) return;
+    const insc = inscripciones[id]; if(!insc) return;
+    const pagos=[...(insc.pagos||[]),{label,estado:'pendiente',monto:'',nota:''}];
+    await update(ref(db,'tomauno/inscripciones/'+id),{pagos});
+    toast('✅ Cuota agregada');
+  });
+};
+
+window.delInsc = async (id) => {
+  showConfirm('¿Eliminar esta inscripción?', async () => {
+    await remove(ref(db,'tomauno/inscripciones/'+id)); toast('🗑️ Inscripción eliminada', true);
+  });
+};
+
+// ── GRUPO WA ──────────────────────────────────────────────────────────────────
+window.abrirGrupoWA = () => {
+  const f=document.getElementById('filtro-curso')?.value;
+  if(!f){toast('Seleccioná un curso primero');return;}
+  const c = cursos[f];
+  const lista=Object.values(inscripciones).filter(i=>i.cursoId===f);
+  if(!lista.length){toast('Sin inscriptos en ese curso');return;}
+  // Si hay link de grupo, mostrarlo primero
+  if (c && c.grupoWA) {
+    document.getElementById('mcontent').innerHTML = `
+      <div class="mtitle" style="margin-bottom:12px;">💬 GRUPO WHATSAPP</div>
+      <div class="msub">${c.titulo} · ${lista.length} inscriptos</div>
+      <a href="${c.grupoWA}" target="_blank" class="btn-main" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:#25d366;margin-top:16px;">
+        💬 Abrir/compartir link del grupo
+      </a>
+      <div style="margin:20px 0 8px;font-size:12px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.08em;">O enviar invitación individual</div>
+      ${lista.map(i=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);">
+        <span style="font-size:13px;">${i.nombre}</span>
+        <a href="https://wa.me/549${(i.wp||'').replace(/\D/g,'')}?text=${encodeURIComponent('Hola '+i.nombre.split(' ')[0]+'! Te comparto el link del grupo: '+c.grupoWA)}" target="_blank" class="wabtn">💬 Invitar</a>
+      </div>`).join('')}
+      <button class="btn-out" onclick="closeModal()" style="margin-top:16px;">Cerrar</button>`;
+    openModal();
+  } else {
+    const nums=lista.map(i=>(i.wp||'').replace(/\D/g,'')).filter(Boolean);
+    document.getElementById('mcontent').innerHTML = `
+      <div class="mtitle" style="margin-bottom:12px;">💬 GRUPO WHATSAPP</div>
+      <div class="msub">${c?.titulo||''} · ${lista.length} inscriptos</div>
+      <div style="background:#1a1a1a;border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin:16px 0;font-size:13px;color:var(--text3);">
+        Sin link de grupo. Podés editar el curso y agregar el link del grupo de WhatsApp.
+      </div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:8px;font-weight:700;">Enviar invitación individual:</div>
+      ${nums.map(n=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);">
+        <span style="font-size:13px;">${lista.find(i=>(i.wp||'').replace(/[^0-9]/g,'')===''+n)?.nombre||n}</span>
+        <a href="https://wa.me/549${n}" target="_blank" class="wabtn">💬 WA</a>
+      </div>`).join('')}
+      <button class="btn-out" onclick="closeModal()" style="margin-top:16px;">Cerrar</button>`;
+    openModal();
+  }
+};
+
+// ── EXPORTAR ──────────────────────────────────────────────────────────────────
+window.exportarExcel = () => {
+  const f=document.getElementById('filtro-curso')?.value||'';
+  let lista=Object.values(inscripciones);
+  if(f) lista=lista.filter(i=>i.cursoId===f);
+  const h=['Nombre','DNI','Edad','IG','WhatsApp','Turno','Curso','Fecha','WP Tutor','Pagos'];
+  const rows=lista.map(i=>[i.nombre,i.dni,i.edad,i.ig,i.wp,i.turno||'-',i.cursoTitulo,i.fecha||'',i.tutorWp||'',(i.pagos||[]).map(p=>`${p.label}:${p.estado}`).join(' | ')]);
+  const csv='\ufeff'+[h,...rows].map(r=>r.map(v=>`"${v}"`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+  a.download='tomauno_inscripciones.csv'; a.click();
+};
+
+window.exportarPDF = () => {
+  const f=document.getElementById('filtro-curso')?.value||'';
+  let lista=Object.values(inscripciones);
+  const cn=f&&cursos[f]?cursos[f].titulo:'Todos los cursos';
+  if(f) lista=lista.filter(i=>i.cursoId===f);
+  const rows=lista.map(i=>`<tr><td>${i.nombre}</td><td>${i.dni}</td><td>${i.edad}</td><td>@${i.ig}</td><td>${i.wp}</td><td>${i.turno||'-'}</td><td>${i.cursoTitulo}</td><td>${i.fecha||''}</td><td>${(i.pagos||[]).map(p=>`${p.label}:${p.estado}`).join('<br>')}</td></tr>`).join('');
+  const win=window.open('','_blank');
+  if(win){win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Tomauno</title><style>body{font-family:sans-serif;padding:20px;font-size:11px}h1{font-size:16px}table{width:100%;border-collapse:collapse}th{background:#111;color:#fff;padding:6px;text-align:left}td{padding:5px 6px;border-bottom:1px solid #eee}</style></head><body><h1>Tomauno — ${cn}</h1><p>${new Date().toLocaleDateString('es-AR')} · ${lista.length} inscriptos</p><table><thead><tr><th>Nombre</th><th>DNI</th><th>Edad</th><th>IG</th><th>WP</th><th>Turno</th><th>Curso</th><th>Fecha</th><th>Pagos</th></tr></thead><tbody>${rows}</tbody></table>
+  <div style="margin-top:20px;padding:12px 16px;background:#f5f5f5;border-radius:6px;font-size:12px;">
+    <strong>Resumen de pagos:</strong> 
+    Total inscriptos: ${lista.length} · 
+    Cuotas pagas: ${lista.reduce((acc,i)=>(i.pagos||[]).filter(p=>p.estado==='pagado').length+acc,0)} · 
+    Parciales: ${lista.reduce((acc,i)=>(i.pagos||[]).filter(p=>p.estado==='parcial').length+acc,0)} · 
+    Pendientes: ${lista.reduce((acc,i)=>(i.pagos||[]).filter(p=>p.estado==='pendiente').length+acc,0)}
+  </div>
+  </body></html>`);win.document.close();setTimeout(()=>win.print(),400);}
+};
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+function fFecha(f){
+  if(!f) return '';
+  const [y,m,d]=f.split('-');
+  const ms=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  return `${parseInt(d)} de ${ms[parseInt(m)-1]} ${y}`;
+}
+
+function openModal(){ document.getElementById('moverlay').style.display='flex'; setTimeout(()=>{const f=document.getElementById('pin-inp');if(f)f.focus();},80); }
+window.closeModal = () => { document.getElementById('moverlay').style.display='none'; };
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+
+window.toast = (msg, autohide=false) => {
+  const t=document.getElementById('toast');
+  t.onclick = () => t.classList.remove('show');
+  t.textContent = msg + '  ✕';
+  t.classList.add('show');
+  if (autohide) setTimeout(()=>t.classList.remove('show'), 3000);
+};
+
+function showNotif(){
+  const d=document.getElementById('notif-dot');
+  if(d){d.style.display='inline-block';setTimeout(()=>d.style.display='none',10000);}
+}
+
+function showNotifBanner(nombre, curso) {
+  // Crear o reusar banner
+  let banner = document.getElementById('notif-banner');
+  if (!banner) {
+    banner = document.createElement('div');
+    banner.id = 'notif-banner';
+    banner.style.cssText = 'position:fixed;top:72px;right:16px;z-index:800;background:#111;border:1.5px solid var(--red);border-radius:14px;padding:14px 18px;max-width:300px;box-shadow:0 8px 30px rgba(0,0,0,.6);transform:translateX(320px);transition:transform .4s cubic-bezier(.4,0,.2,1);cursor:pointer;';
+    banner.onclick = () => banner.style.transform = 'translateX(320px)';
+    document.body.appendChild(banner);
+  }
+  banner.innerHTML = `
+    <div style="font-size:10px;color:var(--red);font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;">🔴 Nueva inscripción</div>
+    <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:3px;">${nombre}</div>
+    <div style="font-size:12px;color:var(--text2);">📚 ${curso}</div>
+    <div style="font-size:10px;color:var(--text3);margin-top:6px;">${new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})} · Clic para cerrar</div>`;
+  // Animar entrada
+  setTimeout(() => banner.style.transform = 'translateX(0)', 50);
+  // Auto-cerrar en 12 segundos
+  clearTimeout(banner._timer);
+  banner._timer = setTimeout(() => banner.style.transform = 'translateX(320px)', 12000);
+}
+
+
+const SERVICIOS = [
+  {icon:'📷 ', title:'SESIONES FOTOGRÁFICAS', desc:`Capturamos tu esencia con luz profesional y dirección de arte.
+
+Realizamos sesiones de:
+• Retratos artísticos y editoriales
+• Book de modelos (principiantes y profesionales)
+• Moda y lookbook
+• Fotos para redes sociales / contenido
+• Sesiones en estudio o locación exterior
+
+Cada sesión incluye selección de imágenes editadas en alta resolución.`, wp:'3764354522'},
+  {icon:'🎭 ', title:'MODELAJE', desc:`Formación integral para modelos de todos los niveles.
+
+Incluye:
+• Asesoramiento de imagen y posado
+• Técnicas de pasarela y desfile
+• Book fotográfico profesional incluido
+• Vinculación con agencias y productoras
+• Clases grupales e individuales
+
+Ideal para quienes quieren iniciar o potenciar su carrera en el modelaje.`, wp:'3764354522'},
+  {icon:'🎓 ', title:'CAPACITACIONES', desc:`Workshops y cursos presenciales para fotógrafos y creativos.
+
+Formatos disponibles:
+• Workshops intensivos (1 día)
+• Cursos regulares (mensuales)
+• Charlas temáticas
+• Capacitaciones in-company
+
+Temáticas: fotografía de retrato, iluminación, edición, branding personal y más.`, wp:'3764354522'},
+  {icon:'🎬 ', title:'PRODUCCIÓN', desc:`Contenido audiovisual profesional para tu marca o proyecto.
+
+Realizamos:
+• Videos para redes sociales (Reels, TikTok, YouTube)
+• Producción de eventos
+• Fotografía y video corporativo
+• Contenido para campañas publicitarias
+• Dirección creativa integral
+
+Contactanos para cotización según tu proyecto.`, wp:'3764354522'}
+];
+
+window.abrirServicio = (idx) => {
+  const s = SERVICIOS[idx];
+  document.getElementById('mcontent').innerHTML = `
+    <div style="font-size:52px;text-align:center;margin-bottom:12px;">${s.icon}</div>
+    <div class="mtitle" style="text-align:center;">${s.title}</div>
+    <div style="font-size:14px;color:var(--text2);line-height:1.75;white-space:pre-line;margin:16px 0 20px;">${s.desc}</div>
+    <a href="https://wa.me/549${s.wp}?text=${encodeURIComponent('Hola! Me interesa el servicio de ' + s.title + '. ¿Pueden darme más info?')}"
+      target="_blank" class="btn-main" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;margin-top:0;">
+      💬 Consultar por WhatsApp
+    </a>
+    <button class="btn-out" onclick="closeModal()">Cerrar</button>`;
+  openModal();
+};
+
+window.toggleFaq = (el) => {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+};
+
+
+// ── SERVICIOS FIREBASE ────────────────────────────────────────────────────────
+let serviciosDB = {};
+onValue(ref(db, 'tomauno/servicios'), s => {
+  serviciosDB = s.exists() ? s.val() : {};
+  renderServiciosAdmin();
+  renderServiciosPublicos();
+});
+
+window.agregarServicio = async () => {
+  const titulo = document.getElementById('ns-titulo')?.value.trim();
+  if (!titulo) { toast('⚠️ El título es obligatorio', true); return; }
+  await push(ref(db, 'tomauno/servicios'), {
+    titulo,
+    desc: document.getElementById('ns-desc')?.value.trim() || '',
+    precio: parseInt(document.getElementById('ns-precio')?.value) || 0,
+    icon: document.getElementById('ns-icon')?.value.trim() || '📷',
+    img: document.getElementById('ns-img')?.value.trim() || '',
+    dir: document.getElementById('ns-dir')?.value.trim() || '',
+    ig: document.getElementById('ns-ig')?.value.trim() || '',
+    wp: document.getElementById('ns-wp')?.value.trim() || '3764354522',
+    oculto: false, creado: Date.now()
+  });
+  ['ns-titulo','ns-desc','ns-precio','ns-icon','ns-img','ns-dir','ns-ig','ns-wp'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  toast('✅ Servicio publicado');
+};
+
+function renderServiciosAdmin() {
+  const w = document.getElementById('admin-servicios-list'); if(!w) return;
+  const lista = Object.entries(serviciosDB).sort((a,b)=>(b[1].creado||0)-(a[1].creado||0));
+  if (!lista.length) { w.innerHTML='<div style="color:var(--text3);font-size:13px;">Sin servicios aún</div>'; return; }
+  w.innerHTML = lista.map(([k,s],idx) => `
+    <div class="admin-ci">
+      <div class="admin-ci-info">
+        <div class="admin-ci-tit"><span style="color:var(--text3);font-size:12px;margin-right:6px;">#${idx+1}</span>${s.icon||'📷'} ${s.titulo}</div>
+        <div class="admin-ci-sub">${s.precio?'$ '+Number(s.precio).toLocaleString('es-AR'):''} · ${s.oculto?'🙈 Oculto':'👁️ Visible'}</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+        <button class="bsm ${s.oculto?'gr':'bl'}" onclick="window.togSrvOc('${k}',${!s.oculto})">${s.oculto?'👁️ Mostrar':'🙈 Ocultar'}</button>
+        <button class="bsm re" onclick="window.delServicio('${k}')">🗑️</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderServiciosPublicos() {
+  const g = document.getElementById('servicios-grid'); if(!g) return;
+  const lista = Object.entries(serviciosDB).filter(([,s])=>!s.oculto).sort((a,b)=>(b[1].creado||0)-(a[1].creado||0));
+  if (!lista.length) {
+    // Mantener los servicios hardcodeados si no hay en DB
+    return;
+  }
+  g.innerHTML = lista.map(([k,s]) => `
+    <div class="srv-card" onclick="window.abrirServicioDB('${k}')">
+      <div class="srv-icon">${s.img?`<img src="${s.img}" style="width:100%;height:140px;object-fit:cover;border-radius:var(--radius-sm);margin-bottom:12px;" onerror="this.outerHTML='<span style=font-size:44px>${s.icon||'📷'}</span>'"/>`:s.icon||'📷'}</div>
+      <div class="srv-title">${s.titulo}</div>
+      <div class="srv-desc">${(s.desc||'').split('\n').join(' ').substring(0,80).substring(0,80)}${s.desc&&s.desc.length>80?'...':''}</div>
+      ${s.precio?`<div style="font-family:var(--display);font-size:22px;color:var(--red);margin-bottom:8px;">$ ${Number(s.precio).toLocaleString('es-AR')}</div>`:''}
+      <div class="srv-cta">Ver más →</div>
+    </div>`).join('');
+}
+
+window.abrirServicioDB = (id) => {
+  const s = serviciosDB[id]; if(!s) return;
+  const wp = s.wp || '3764354522';
+  document.getElementById('mcontent').innerHTML = `
+    ${s.img?`<img src="${s.img}" style="width:100%;border-radius:var(--radius-sm);margin-bottom:16px;max-height:280px;object-fit:contain;background:#0a0a0a;" onerror="this.style.display='none'"/>`:
+    `<div style="font-size:52px;text-align:center;margin-bottom:12px;">${s.icon||'📷'}</div>`}
+    <div class="mtitle">${s.titulo}</div>
+    ${s.precio?`<div style="font-family:var(--display);font-size:32px;color:var(--red);margin:8px 0 16px;">$ ${Number(s.precio).toLocaleString('es-AR')}</div>`:''}
+    <div style="font-size:14px;color:var(--text2);line-height:1.75;white-space:pre-line;margin-bottom:20px;">${s.desc||''}</div>
+    ${s.dir?`<div style='font-size:13px;color:var(--text2);margin-bottom:10px;'>📍 ${s.dir}</div>`:''}
+    ${s.ig?`<a href="https://instagram.com/${s.ig}" target="_blank" class="det-link ig" style="margin-bottom:12px;display:inline-flex;">📸 @${s.ig}</a>`:''}
+    <a href="https://wa.me/549${wp}?text=${encodeURIComponent('Hola! Me interesa el servicio: '+s.titulo+'. ¿Pueden darme más info?')}"
+      target="_blank" class="btn-main" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;margin-top:8px;">
+      💬 Consultar por WhatsApp
+    </a>
+    <button class="btn-out" onclick="closeModal()">Cerrar</button>`;
+  openModal();
+};
+
+window.togSrvOc = async (id,v) => { await update(ref(db,'tomauno/servicios/'+id),{oculto:v}); };
+window.delServicio = async (id) => {
+  showConfirm('¿Eliminar este servicio?', async () => {
+    await remove(ref(db,'tomauno/servicios/'+id)); toast('🗑️ Servicio eliminado', true);
+  });
+};
+
+// ── CANVAS BACKGROUND ────────────────────────────────────────────────────────
+(function(){
+  const cv = document.getElementById('bg-canvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  let W, H, blobs, t = 0;
+
+  const COLORS = [
+    [200, 0, 15],   // rojo puro
+    [140, 0, 20],   // rojo oscuro
+    [180, 10, 40],  // rojo bordó
+    [100, 0, 30],   // bordó profundo
+    [220, 20, 50],  // rojo brillante
+    [80,  0, 20],   // bordó muy oscuro
+    [160, 0, 60],   // rojo violáceo
+  ];
+
+  function resize() {
+    W = cv.width  = window.innerWidth;
+    H = cv.height = window.innerHeight;
+  }
+
+  function initBlobs() {
+    blobs = Array.from({length: 7}, (_, i) => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 200 + Math.random() * 300,
+      vx: (Math.random() - .5) * .6,
+      vy: (Math.random() - .5) * .6,
+      color: COLORS[i % COLORS.length],
+      phase: Math.random() * Math.PI * 2,
+      speed: .003 + Math.random() * .004,
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Fondo base negro
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, W, H);
+
+    // Pintar blobs con blend mode
+    ctx.globalCompositeOperation = 'screen';
+    blobs.forEach(b => {
+      b.x += b.vx + Math.sin(t * b.speed + b.phase) * .8;
+      b.y += b.vy + Math.cos(t * b.speed + b.phase) * .8;
+      if (b.x < -b.r) b.x = W + b.r;
+      if (b.x > W + b.r) b.x = -b.r;
+      if (b.y < -b.r) b.y = H + b.r;
+      if (b.y > H + b.r) b.y = -b.r;
+      const pulse = .55 + .25 * Math.sin(t * b.speed * 2 + b.phase);
+      const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+      const [r,g,bl2] = b.color;
+      grad.addColorStop(0,   `rgba(${r},${g},${bl2},${pulse})`);
+      grad.addColorStop(.4,  `rgba(${r},${g},${bl2},${pulse * .4})`);
+      grad.addColorStop(1,   `rgba(${r},${g},${bl2},0)`);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Overlay oscuro para que el texto siga legible
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = 'rgba(0,0,0,0.38)';
+    ctx.fillRect(0, 0, W, H);
+
+    t++;
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  initBlobs();
+  draw();
+  window.addEventListener('resize', () => { resize(); initBlobs(); });
+})();
+
+
+function showConfirm(msg, onOk) {
+  document.getElementById('mcontent').innerHTML = `
+    <div style="text-align:center;padding:8px 0;">
+      <div style="font-size:36px;margin-bottom:14px;">⚠️</div>
+      <div class="mtitle" style="font-size:22px;margin-bottom:12px;">Confirmar acción</div>
+      <div style="font-size:14px;color:var(--text2);margin-bottom:24px;line-height:1.5;">${msg}</div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn-out" onclick="closeModal()" style="flex:1;">Cancelar</button>
+        <button class="btn-main" id="confirm-ok-btn" style="flex:1;background:#c00;">Sí, eliminar</button>
+      </div>
+    </div>`;
+  openModal();
+  document.getElementById('confirm-ok-btn').onclick = () => { closeModal(); onOk(); };
+}
+
+function showPrompt(msg, onOk) {
+  document.getElementById('mcontent').innerHTML = `
+    <div class="mtitle" style="margin-bottom:12px;">${msg}</div>
+    <input class="finput" id="prompt-inp" placeholder="Ej: Mayo 2026" onkeydown="if(event.key==='Enter')document.getElementById('prompt-ok').click()"/>
+    <div style="display:flex;gap:10px;margin-top:4px;">
+      <button class="btn-out" onclick="closeModal()" style="flex:1;">Cancelar</button>
+      <button class="btn-main" id="prompt-ok" style="flex:1;">Agregar</button>
+    </div>`;
+  openModal();
+  setTimeout(() => document.getElementById('prompt-inp')?.focus(), 80);
+  document.getElementById('prompt-ok').onclick = () => {
+    const val = document.getElementById('prompt-inp')?.value.trim();
+    closeModal();
+    onOk(val);
+  };
+}
+
+// ── DRAG & DROP CURSOS ───────────────────────────────────────────────────────
+let draggedId = null;
+window.dragStart = (e, id) => {
+  draggedId = id;
+  e.dataTransfer.effectAllowed = 'move';
+  setTimeout(() => e.target.style.opacity = '.4', 0);
+};
+window.dropCard = async (e) => {
+  e.preventDefault();
+  const target = e.target.closest('[data-id]');
+  if (!target || !draggedId || target.dataset.id === draggedId) {
+    document.querySelectorAll('.ccard').forEach(c => c.style.opacity = '');
+    return;
+  }
+  const targetId = target.dataset.id;
+  const draggedCreado = cursos[draggedId]?.creado || 0;
+  const targetCreado = cursos[targetId]?.creado || 0;
+  // Swap creado timestamps to swap positions
+  await update(ref(db, 'tomauno/cursos/'+draggedId), {creado: targetCreado - 1});
+  await update(ref(db, 'tomauno/cursos/'+targetId), {creado: draggedCreado});
+  document.querySelectorAll('.ccard').forEach(c => c.style.opacity = '');
+  draggedId = null;
+};
+
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({behavior:'smooth'});
+}
+
+window._setMainTab = window.setMainTab = (tab) => {
+  // Simple scroll to section
+  const el = document.getElementById('sec-' + tab);
+  if (el) el.scrollIntoView({behavior:'smooth'});
+};
+
+function updateStats() {
+  const activeCursos = Object.values(cursos).filter(c => !c.finalizado && !c.oculto).length;
+  const totalInsc = Object.keys(inscripciones).length;
+  const sc = document.getElementById('stat-cursos');
+  const si = document.getElementById('stat-insc');
+  if (sc) sc.textContent = activeCursos;
+  if (si) si.textContent = totalInsc;
+}
+
+function beep(){
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    [880,1100].forEach((freq,i)=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.connect(g);g.connect(ctx.destination);
+      o.frequency.value=freq;
+      g.gain.setValueAtTime(.3,ctx.currentTime+i*.15);
+      g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.15+.3);
+      o.start(ctx.currentTime+i*.15);o.stop(ctx.currentTime+i*.15+.3);
+    });
+  }catch(e){}
+}
+</script>
+</body>
+</html>
