@@ -75,7 +75,7 @@ html,body{background:var(--black);color:var(--text);font-family:var(--font);min-
   cursor:pointer;
   will-change:transform;
   transform:translateY(0) scale(1);
-  transition:transform .35s cubic-bezier(.34,1.4,.64,1), border-color .25s, box-shadow .25s;
+  transition:transform .4s cubic-bezier(.25,.8,.25,1), border-color .3s, box-shadow .3s;
   position:relative;
   isolation:isolate;
 }
@@ -257,8 +257,27 @@ footer{border-top:1px solid var(--border);padding:48px 20px;text-align:center;po
 @media(max-width:480px){.hero-stat{padding:0 16px;} .hero-stat-n{font-size:36px;}}
 
 /* CARD HOVER GARANTIZADO */
-.ccard { transition: transform 0.35s cubic-bezier(.34,1.4,.64,1), border-color 0.25s, box-shadow 0.25s !important; will-change: transform; }
-.ccard:hover { transform: translateY(-14px) scale(1.06) !important; z-index: 10 !important; border-color: rgba(232,0,10,.75) !important; box-shadow: 0 40px 80px rgba(0,0,0,.75), 0 0 0 1px rgba(232,0,10,.3), 0 0 80px rgba(232,0,10,.15) !important; }
+.ccard {
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(.25,.8,.25,1) !important;
+  will-change: transform, box-shadow;
+}
+.ccard:hover {
+  transform: translateY(-6px) scale(1.02) !important;
+  border-color: rgba(232,0,10,.6) !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(232,0,10,.2), 0 0 80px rgba(232,0,10,.1) !important;
+  z-index: 10 !important;
+}
+.ccard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  background: radial-gradient(ellipse at 50% 0%, rgba(232,0,10,.1), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.ccard:hover::after { opacity: 1; }
 #sec-cursos, .cursos-grid { overflow: visible !important; }
 </style>
 </head>
@@ -325,7 +344,7 @@ footer{border-top:1px solid var(--border);padding:48px 20px;text-align:center;po
   <div style="max-width:1140px;margin:0 auto;padding:0 20px;">
   <div class="sec-head">
     <div class="sec-title">SERVICIOS</div>
-    <div class="sec-sub">Estudio Fotográfico & Modelaje</div>
+    
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;" id="servicios-grid">
     <div class="srv-card" onclick="window.abrirServicio(0)">
@@ -415,7 +434,7 @@ footer{border-top:1px solid var(--border);padding:48px 20px;text-align:center;po
       <div>
         <div style="border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);height:320px;transition:border-color .25s,box-shadow .25s;" onmouseover="this.style.borderColor='rgba(232,0,10,.4)';this.style.boxShadow='0 8px 30px rgba(0,0,0,.4)'" onmouseout="this.style.borderColor='';this.style.boxShadow=''">
           <iframe
-            src="https://maps.google.com/maps?q=-27.3671,-55.8962&z=16&output=embed"
+            src="https://maps.google.com/maps?q=Pedro+Mendez+2069+Posadas+Misiones+Argentina&z=16&output=embed"
             width="100%" height="100%" style="border:none;display:block;" loading="lazy"
             allowfullscreen referrerpolicy="no-referrer-when-downgrade">
           </iframe>
@@ -434,7 +453,7 @@ footer{border-top:1px solid var(--border);padding:48px 20px;text-align:center;po
 <footer>
   <div class="flogo">TOMA<em>UNO</em></div>
   <div class="fsub">Estudio Fotográfico & Modelaje · Pedro Méndez 2069, Posadas</div>
-  <a href="https://wa.me/5493764354522" target="_blank" class="fwa">💬 Escribinos por WhatsApp</a>
+  <a href="https://wa.me/5493764354522?text=Hola%2C%20me%20contacto%20desde%20la%20web%20Capacitaciones%20y%20Servicios%20de%20Tomauno%2C%20quisiera%20consultar%20por" target="_blank" class="fwa">💬 Escribinos por WhatsApp</a>
   <div class="fcred"><a href="https://wa.me/5493764354522" target="_blank">⚡ Realizado por Javier Móttola</a></div>
 </footer>
 
@@ -491,7 +510,12 @@ footer{border-top:1px solid var(--border);padding:48px 20px;text-align:center;po
         <div class="fgroup"><label class="flbl">Descripción</label><textarea class="finput" id="ns-desc" placeholder="Detallá el servicio..."></textarea></div>
         <div class="frow2">
           <div class="fgroup"><label class="flbl">Precio desde ($)</label><input class="finput" id="ns-precio" type="number" placeholder="5000"/></div>
-          <div class="fgroup"><label class="flbl">Ícono (emoji)</label><input class="finput" id="ns-icon" placeholder="📷" maxlength="4"/></div>
+          <div class="fgroup">
+          <label class="flbl">Ícono (aparece si no hay imagen)</label>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;"><button type="button" onclick="document.getElementById('ns-icon').value='📷'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="📷">📷</button><button type="button" onclick="document.getElementById('ns-icon').value='📸'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="📸">📸</button><button type="button" onclick="document.getElementById('ns-icon').value='🎭'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🎭">🎭</button><button type="button" onclick="document.getElementById('ns-icon').value='🎓'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🎓">🎓</button><button type="button" onclick="document.getElementById('ns-icon').value='🎬'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🎬">🎬</button><button type="button" onclick="document.getElementById('ns-icon').value='✨'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="✨">✨</button><button type="button" onclick="document.getElementById('ns-icon').value='🎨'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🎨">🎨</button><button type="button" onclick="document.getElementById('ns-icon').value='💡'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="💡">💡</button><button type="button" onclick="document.getElementById('ns-icon').value='🌟'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🌟">🌟</button><button type="button" onclick="document.getElementById('ns-icon').value='🔥'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🔥">🔥</button><button type="button" onclick="document.getElementById('ns-icon').value='👗'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="👗">👗</button><button type="button" onclick="document.getElementById('ns-icon').value='💄'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="💄">💄</button><button type="button" onclick="document.getElementById('ns-icon').value='📐'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="📐">📐</button><button type="button" onclick="document.getElementById('ns-icon').value='🎯'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🎯">🎯</button><button type="button" onclick="document.getElementById('ns-icon').value='🏆'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🏆">🏆</button><button type="button" onclick="document.getElementById('ns-icon').value='🎪'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🎪">🎪</button><button type="button" onclick="document.getElementById('ns-icon').value='🎤'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🎤">🎤</button><button type="button" onclick="document.getElementById('ns-icon').value='🏋️'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🏋️">🏋️</button><button type="button" onclick="document.getElementById('ns-icon').value='🧘'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🧘">🧘</button><button type="button" onclick="document.getElementById('ns-icon').value='🖼️'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🖼️">🖼️</button></div>
+          <div style="font-size:10px;color:var(--text3);margin-bottom:6px;">O escribí el tuyo:</div>
+          <input class="finput" id="ns-icon" placeholder="📷" maxlength="4" value="📷"/>
+        </div>
         </div>
         <div class="fgroup"><label class="flbl">URL imagen</label><input class="finput" id="ns-img" placeholder="https://i.imgur.com/..."/></div>
         <div class="fgroup"><label class="flbl">Dirección</label>
@@ -535,6 +559,18 @@ footer{border-top:1px solid var(--border);padding:48px 20px;text-align:center;po
           <div class="fgroup"><label class="flbl">Costo ($)</label><input class="finput" id="nc-costo" type="number" placeholder="5000"/></div>
           <div class="fgroup"><label class="flbl">Cupos (0=ilimitado)</label><input class="finput" id="nc-cupos" type="number" placeholder="0"/></div>
         </div>
+        <div class="fgroup">
+          <label class="flbl">Campos del formulario de inscripción</label>
+          <div style="background:#0d0d0d;border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;display:flex;flex-wrap:wrap;gap:10px;">
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox" id="nc-req-dni" checked style="accent-color:var(--red);"> DNI</label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox" id="nc-req-edad" checked style="accent-color:var(--red);"> Edad</label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox" id="nc-req-ig" checked style="accent-color:var(--red);"> Instagram</label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox" id="nc-req-email" style="accent-color:var(--red);"> Email</label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox" id="nc-req-altura" style="accent-color:var(--red);"> Altura</label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox" id="nc-req-medidas" style="accent-color:var(--red);"> Medidas</label>
+          </div>
+          <div style="font-size:10px;color:var(--text3);margin-top:4px;">Nombre y WhatsApp son siempre obligatorios</div>
+        </div>
         <div class="frow2">
           <div class="fgroup"><label class="flbl">Fecha</label><input class="finput" id="nc-fecha" type="date" style="color-scheme:dark"/></div>
           <div class="fgroup"><label class="flbl">Hora</label><input class="finput" id="nc-hora" placeholder="18:00 a 21:00"/></div>
@@ -562,10 +598,8 @@ footer{border-top:1px solid var(--border);padding:48px 20px;text-align:center;po
         </div>
         <div class="fgroup">
           <label class="flbl">Icono (aparece si no hay imagen)</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;" id="icon-picker">
-            📷 📸 🎭 🎓 🎬 ✨ 🎨 💡 🌟 🔥 👗 💄 📐 🎯 🏆
-          </div>
-          <div style="font-size:10px;color:var(--text3);margin-bottom:6px;">Hacé clic en uno → o escribí el tuyo:</div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;"><button type="button" onclick="document.getElementById('nc-icon').value='📷'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="📷">📷</button><button type="button" onclick="document.getElementById('nc-icon').value='📸'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="📸">📸</button><button type="button" onclick="document.getElementById('nc-icon').value='🎭'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🎭">🎭</button><button type="button" onclick="document.getElementById('nc-icon').value='🎓'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🎓">🎓</button><button type="button" onclick="document.getElementById('nc-icon').value='🎬'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🎬">🎬</button><button type="button" onclick="document.getElementById('nc-icon').value='✨'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="✨">✨</button><button type="button" onclick="document.getElementById('nc-icon').value='🎨'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🎨">🎨</button><button type="button" onclick="document.getElementById('nc-icon').value='💡'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="💡">💡</button><button type="button" onclick="document.getElementById('nc-icon').value='🌟'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🌟">🌟</button><button type="button" onclick="document.getElementById('nc-icon').value='🔥'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🔥">🔥</button><button type="button" onclick="document.getElementById('nc-icon').value='👗'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="👗">👗</button><button type="button" onclick="document.getElementById('nc-icon').value='💄'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="💄">💄</button><button type="button" onclick="document.getElementById('nc-icon').value='📐'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="📐">📐</button><button type="button" onclick="document.getElementById('nc-icon').value='🎯'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🎯">🎯</button><button type="button" onclick="document.getElementById('nc-icon').value='🏆'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🏆">🏆</button><button type="button" onclick="document.getElementById('nc-icon').value='🎪'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🎪">🎪</button><button type="button" onclick="document.getElementById('nc-icon').value='🎤'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🎤">🎤</button><button type="button" onclick="document.getElementById('nc-icon').value='🏋️'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🏋️">🏋️</button><button type="button" onclick="document.getElementById('nc-icon').value='🧘'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🧘">🧘</button><button type="button" onclick="document.getElementById('nc-icon').value='🖼️'" style="background:var(--gray3);border:none;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;transition:background .2s;" title="🖼️">🖼️</button></div>
+          <div style="font-size:10px;color:var(--text3);margin-bottom:6px;">O escribí el tuyo:</div>
           <input class="finput" id="nc-icon" placeholder="📷" maxlength="4" value="📷"/>
         </div>
         <div class="fgroup"><label class="flbl">URL imagen del flyer (imgur, etc.)</label><input class="finput" id="nc-img" placeholder="https://i.imgur.com/xxxxxx.jpg"/></div>
@@ -590,6 +624,11 @@ footer{border-top:1px solid var(--border);padding:48px 20px;text-align:center;po
               <div class="fgroup"><label class="flbl">Hora fin</label><input class="finput" id="nc-h-fin" type="time" value="22:00" style="color-scheme:dark"/></div>
             </div>
             <div class="fgroup"><label class="flbl">Duración por sesión (minutos)</label><input class="finput" id="nc-dur" type="number" value="30"/></div>
+            <div class="fgroup">
+              <label class="flbl">Descansos / horarios bloqueados</label>
+              <div style="font-size:10px;color:var(--text3);margin-bottom:6px;">Ej: 13:00-14:00 para almuerzo. Separados por coma.</div>
+              <input class="finput" id="nc-descansos" placeholder="13:00-14:00, 17:30-18:00"/>
+            </div>
           </div>
         </div>
         <button class="btn-main" onclick="agregarCurso()">📢 Publicar curso</button>
@@ -609,6 +648,19 @@ footer{border-top:1px solid var(--border);padding:48px 20px;text-align:center;po
 <div id="toast"></div>
 
 <script>
+// Deep link: open course from URL #curso-ID
+function checkDeepLink() {
+  var hash = window.location.hash;
+  if (hash && hash.indexOf('#curso-') === 0) {
+    var id = hash.replace('#curso-', '');
+    setTimeout(function() {
+      if (window.abrirDetalle) window.abrirDetalle(id);
+      else window._pendingDeepLink = id;
+    }, 1000);
+  }
+}
+window.addEventListener('load', checkDeepLink);
+
 // Funciones globales para nav - deben estar fuera del module
 function navScroll(id) {
   // Si la sección está oculta (por tabs), mostrarla
@@ -741,6 +793,14 @@ onValue(ref(db, 'tomauno/cursos'), s => {
     ig:'dermato.rominasuarez', wp:'3764883139',
     cupos:0, pagoTipo:'unico', meses:0, img:'https://i.imgur.com/AiP27Xm.jpeg', tipo:'curso',
     grupoWA:document.getElementById('nc-grupo-wa')?.value.trim()||'',
+    camposReq: {
+      dni: document.getElementById('nc-req-dni')?.checked ?? true,
+      edad: document.getElementById('nc-req-edad')?.checked ?? true,
+      ig: document.getElementById('nc-req-ig')?.checked ?? true,
+      email: document.getElementById('nc-req-email')?.checked ?? false,
+      altura: document.getElementById('nc-req-altura')?.checked ?? false,
+      medidas: document.getElementById('nc-req-medidas')?.checked ?? false,
+    },
     finalizado:false, oculto:false, creado:Date.now()
   });
 }, {onlyOnce:true});
@@ -779,7 +839,7 @@ function renderCursos() {
         <div class="cfoot">
           <div class="cprice${!c.costo?' free':''}">${c.costo?'$ '+Number(c.costo).toLocaleString('es-AR'):'GRATIS'}</div>
           <button class="cbtn" ${c.finalizado||full?'disabled':''} onclick="event.stopPropagation();${ses?`abrirSesiones('${k}')`:`abrirInscripcion('${k}')`}">
-            ${c.finalizado?'Finalizado':full?'Sin cupos':ses?'📅 Elegir turno':'✍️ Inscribirme'}
+            ${c.finalizado?'Finalizado':full?'Sin cupos':ses?'📅 Elegir turno':'📋 Más info'}
           </button>
         </div>
       </div>
@@ -815,23 +875,29 @@ window.abrirDetalle = (id) => {
 
 // ── INSCRIPCION ───────────────────────────────────────────────────────────────
 window.abrirInscripcion = (id) => {
-  const c = cursos[id]; if(!c) return;
+  const c = cursos[id]; if (!c) return;
+  const cr = Object.assign({dni:true, edad:true, ig:true, email:false, altura:false, medidas:false}, c.camposReq||{});
+  const esSes = c.tipo === 'sesiones';
+  const dniField = (!esSes && cr.dni!==false)
+    ? `<input class="finput" id="f-dni" placeholder="DNI *" type="number"/>`
+    : `<input type="hidden" id="f-dni" value="0"/>`;
+  const edadField = cr.edad!==false
+    ? `<input class="finput" id="f-edad" placeholder="Edad *" type="number" oninput="window.chkMenor()"/>`
+    : `<input type="hidden" id="f-edad" value="18"/>`;
+  const igField = cr.ig!==false
+    ? `<input class="finput" id="f-ig" placeholder="Instagram (sin @)"/>`
+    : '';
+  const emailField = cr.email
+    ? `<input class="finput" id="f-email" placeholder="Email *" type="email"/>`
+    : '';
+  const alturaRow = (cr.altura || cr.medidas) ? `<div class="frow2" style="gap:8px;margin-bottom:8px;">${cr.altura?'<input class="finput" id="f-altura" placeholder="Altura (ej: 1,62)" style="margin:0;"/>':''}${cr.medidas?'<input class="finput" id="f-medidas" placeholder="Medidas (ej: 78/59/79)" style="margin:0;"/>':''}</div>` : '';
   document.getElementById('mcontent').innerHTML = `
     <div class="mtitle">INSCRIPCIÓN</div>
     <div class="msub">${c.titulo}${c.fecha?' · '+fFecha(c.fecha):''}</div>
     <div class="mlbl">Datos personales</div>
     <input class="finput" id="f-nom" placeholder="Nombre y apellido *"/>
-    <div class="frow2">
-      <input class="finput" id="f-dni" placeholder="DNI *" type="number"/>
-      <input class="finput" id="f-edad" placeholder="Edad *" type="number" oninput="window.chkMenor()"/>
-    </div>
-    <input class="finput" id="f-ig" placeholder="Usuario Instagram (sin @) *"/>
+    ${dniField}${edadField}${igField}${emailField}${alturaRow}
     <input class="finput" id="f-wp" placeholder="WhatsApp * ej: 3764123456" type="tel"/>
-    <div class="frow2" style="gap:8px;">
-      <input class="finput" id="f-altura" placeholder="Altura (ej: 1,62)" style="margin:0;"/>
-      <input class="finput" id="f-medidas" placeholder="Medidas (ej: 78/59/79)" style="margin:0;"/>
-    </div>
-    <div style="font-size:10px;color:var(--text3);margin-top:2px;">Altura y medidas opcionales — para cursos de modelaje</div>
     <div id="tutor-box" style="display:none;">
       <div class="mlbl" style="color:#f5c842;">⚠️ Menor de edad — Datos del tutor/a</div>
       <div class="tutor-box">
@@ -839,7 +905,7 @@ window.abrirInscripcion = (id) => {
         <input class="finput" id="f-twp" placeholder="WhatsApp del tutor/a *" type="tel"/>
       </div>
     </div>
-    <div style="font-size:11px;color:var(--text3);margin:4px 0 12px;">* Campos obligatorios</div>
+    <div style="font-size:11px;color:var(--text3);margin:6px 0 14px;">* Campos obligatorios</div>
     <button class="btn-main" onclick="window.confirmarInsc('${id}')">✅ Confirmar inscripción</button>
     <button class="btn-out" onclick="closeModal()">Cancelar</button>`;
   openModal();
@@ -864,32 +930,49 @@ window.confirmarInsc = async (id) => {
   if (!dni||!edad||!ig) { toast('⚠️ Completá todos los campos', true); return; }
   if (edad<18&&!twp) { toast('⚠️ Ingresá el WP del tutor', true); return; }
   const c = cursos[id];
-  await push(ref(db,'tomauno/inscripciones'), {
+  const altura = document.getElementById('f-altura')?.value.trim() || '';
+  const medidas = document.getElementById('f-medidas')?.value.trim() || '';
+    await push(ref(db,'tomauno/inscripciones'), {
     cursoId:id, cursoTitulo:c.titulo, nombre:nom, dni, edad, ig, wp,
     tutorNombre:tn||null, tutorWp:twp||null,
     altura: document.getElementById('f-altura')?.value.trim() || '',
     medidas: document.getElementById('f-medidas')?.value.trim() || '',
+    email: document.getElementById('f-email')?.value.trim() || '',
     fecha:new Date().toLocaleDateString('es-AR'),
     hora:new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}),
     pagos: genPagos(c)
   });
-  const altura = document.getElementById('f-altura')?.value.trim() || '';
-  const medidas = document.getElementById('f-medidas')?.value.trim() || '';
+
   const waText = [
     '🔴 NUEVA PRE-INSCRIPCIÓN',
     '📚 Curso: ' + c.titulo + (c.fecha ? ' - ' + fFecha(c.fecha) : '') + (c.hora ? ' ' + c.hora : ''),
     '👤 Nombre: ' + nom,
     '📄 DNI: ' + dni,
+    '📄 DNI: ' + dni,
     '🎂 Edad: ' + edad,
   ];
   if (altura) waText.push('📏 Altura: ' + altura);
   if (medidas) waText.push('📐 Medidas: ' + medidas);
+  const email = document.getElementById('f-email')?.value.trim() || '';
+  if (email) waText.push('📧 Email: ' + email);
   waText.push('📸 IG: ' + ig);
   waText.push('📱 WP Alumno: ' + wp);
   if (twp) waText.push('👨‍👩‍👧 WP Tutor: ' + twp);
-  window.open('https://wa.me/5493764354522?text=' + waText.map(l=>encodeURIComponent(l)).join('%0A'), '_blank');
-  closeModal();
-  toast('✅ ¡Inscripción enviada! Te contactamos pronto 🎉');
+  const waUrl = 'https://api.whatsapp.com/send?phone=5493764354522&text=' + waEncode(waText.join('\n'));
+  // Mostrar confirmación primero, luego abrir WA al aceptar
+  window._pendingWaUrl = waUrl;
+  document.getElementById('mcontent').innerHTML =
+    '<div style="text-align:center;padding:12px 0;">' +
+    '<div style="font-size:52px;margin-bottom:16px;">✅</div>' +
+    '<div class="mtitle" style="margin-bottom:8px;">¡DATOS REGISTRADOS!</div>' +
+    '<div style="font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:20px;">Tu inscripción fue guardada correctamente.<br/>Al presionar Aceptar se enviarán tus datos al WhatsApp de Javier.</div>' +
+    '<button class="btn-main" id="wa-confirm-btn">✅ Aceptar — Enviar a WhatsApp</button>' +
+    '</div>';
+  document.getElementById('wa-confirm-btn').onclick = () => {
+    window.open(window._pendingWaUrl, '_blank');
+    closeModal();
+    toast('🎉 ¡Listo! Te contactamos pronto', false);
+  };
 };
 
 function genPagos(c) {
@@ -907,23 +990,53 @@ window.abrirSesiones = (id) => {
   const c = cursos[id]; if(!c) return;
   const slots = genSlots(c);
   const ocup = Object.values(inscripciones).filter(i=>i.cursoId===id&&i.turno);
+  const libres = slots.filter(s=>!ocup.find(i=>i.turno===s)).length;
   document.getElementById('mcontent').innerHTML = `
     <div class="mtitle">ELEGÍ TU TURNO</div>
-    <div class="msub">${c.titulo}${c.fecha?' · '+fFecha(c.fecha):''}</div>
+    <div class="msub">${c.titulo}${c.fecha?' · '+fFecha(c.fecha):''} · <span style="color:#4caf7d;">${libres} disponibles</span></div>
     <div class="slots-grid">
       ${slots.map(s=>{
         const q=ocup.find(i=>i.turno===s);
-        return `<div class="slot ${q?'ocupado':'libre'}" onclick="${q?'':'window.selTurno(\''+id+'\',\''+s+'\')'}">
-          <div class="slot-t">${s}</div>
-          <div class="slot-n">${q?q.nombre.split(' ')[0]:'Libre'}</div>
-        </div>`;
+        const slotClass = q ? 'ocupado' : 'libre';
+        const slotClick = q ? '' : 'onclick="window.selTurno(this)"';
+        return `<div class="slot ${slotClass}" data-id="${id}" data-slot="${s}" ${slotClick}><div class="slot-t">${s}</div><div class="slot-n">${q?q.nombre.split(' ')[0]:'✓ Libre'}</div></div>`;
       }).join('')}
     </div>
     <button class="btn-out" style="margin-top:16px;" onclick="closeModal()">Cancelar</button>`;
   openModal();
 };
 
-window.selTurno = (id,turno) => {
+window.verPlanillaTurnos = (id) => {
+  const c = cursos[id]; if(!c) return;
+  const slots = genSlots(c);
+  const ocup = Object.values(inscripciones).filter(i=>i.cursoId===id&&i.turno);
+  const ordenados = slots.map(s=>({slot:s, insc:ocup.find(i=>i.turno===s)||null}));
+  const soloNombres = ordenados.filter(x=>x.insc).map(x=>x.insc.nombre).join('\n');
+  const textoCompleto = ordenados.map(x=>x.insc
+    ? x.slot+' - '+x.insc.nombre+(x.insc.wp?' ('+x.insc.wp+')':'')
+    : x.slot+' - LIBRE'
+  ).join('\n');
+  document.getElementById('mcontent').innerHTML =
+    '<div class="mtitle" style="margin-bottom:4px;">PLANILLA TURNOS</div>' +
+    '<div class="msub" style="margin-bottom:16px;">'+c.titulo+' · '+ocup.length+' reservados · '+(slots.length-ocup.length)+' libres</div>' +
+    '<div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">' +
+      '<button class="bsm bl" id="btn-cp-full">📋 Copiar planilla</button>' +
+      '<button class="bsm bl" id="btn-cp-nom">👤 Solo nombres</button>' +
+      '<a href="https://cronometro-two.vercel.app/" target="_blank" class="bsm gr" style="text-decoration:none;">⏱️ Cronómetro</a>' +
+    '</div>' +
+    '<textarea id="txt-comp" readonly style="width:100%;background:#0d0d0d;border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;color:var(--text);font-size:12px;font-family:monospace;resize:vertical;min-height:180px;margin-bottom:8px;"></textarea>' +
+    '<textarea id="txt-nom" readonly style="width:100%;background:#0d0d0d;border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;color:var(--text);font-size:12px;font-family:monospace;resize:vertical;min-height:100px;"></textarea>' +
+    '<button class="btn-out" onclick="closeModal()" style="margin-top:10px;">Cerrar</button>';
+  openModal();
+  // Asignar valores después de renderizar
+  document.getElementById('txt-comp').value = textoCompleto;
+  document.getElementById('txt-nom').value = soloNombres;
+  document.getElementById('btn-cp-full').onclick = () => navigator.clipboard.writeText(textoCompleto).then(()=>toast('Planilla copiada', true));
+  document.getElementById('btn-cp-nom').onclick = () => navigator.clipboard.writeText(soloNombres).then(()=>toast('Nombres copiados', true));
+};
+
+
+window.selTurno = (el) => { const id=el.dataset.id; const turno=el.dataset.slot;
   const c = cursos[id];
   document.getElementById('mcontent').innerHTML = `
     <div class="mtitle">RESERVAR TURNO</div>
@@ -973,7 +1086,20 @@ window.confirmarTurno = async (id,turno) => {
     '📱 WP Alumno: ' + wp,
   ];
   if (twp) tText.push('👨‍👩‍👧 WP Tutor: ' + twp);
-  window.open('https://wa.me/5493764354522?text=' + tText.map(l=>encodeURIComponent(l)).join('%0A'), '_blank');
+  const tUrl = 'https://api.whatsapp.com/send?phone=5493764354522&text=' + waEncode(tText.join('\n'));
+  window._pendingWaUrl = tUrl;
+  document.getElementById('mcontent').innerHTML =
+    '<div style="text-align:center;padding:12px 0;">' +
+    '<div style="font-size:52px;margin-bottom:16px;">✅</div>' +
+    '<div class="mtitle" style="margin-bottom:8px;">¡TURNO RESERVADO!</div>' +
+    '<div style="font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:20px;">Tu turno quedó registrado correctamente.<br/>Al presionar Aceptar se enviarán tus datos al WhatsApp de Javier.</div>' +
+    '<button class="btn-main" id="wa-turno-btn">✅ Aceptar — Enviar a WhatsApp</button>' +
+    '</div>';
+  document.getElementById('wa-turno-btn').onclick = () => {
+    window.open(window._pendingWaUrl, '_blank');
+    closeModal();
+    toast('🎉 ¡Turno confirmado!', false);
+  };
   closeModal();
   toast(`✅ Turno ${turno} reservado!`);
 };
@@ -983,11 +1109,23 @@ function genSlots(c) {
   const [hi,mi]=(c.horaInicio||'09:00').split(':').map(Number);
   const [hf,mf]=(c.horaFin||'22:00').split(':').map(Number);
   const dur=parseInt(c.duracion)||30;
+  // Parsear descansos: "13:00-14:00, 17:30-18:00"
+  const descansos=(c.descansos||'').split(',').map(d=>{
+    const p=d.trim().split('-');
+    if(p.length!==2) return null;
+    const [dhi,dmi]=p[0].trim().split(':').map(Number);
+    const [dhf,dmf]=p[1].trim().split(':').map(Number);
+    return {ini:dhi*60+(dmi||0), fin:dhf*60+(dmf||0)};
+  }).filter(Boolean);
   let cur=hi*60+mi; const fin=hf*60+mf;
   while(cur+dur<=fin){
-    const h=String(Math.floor(cur/60)).padStart(2,'0'),m=String(cur%60).padStart(2,'0');
-    const h2=String(Math.floor((cur+dur)/60)).padStart(2,'0'),m2=String((cur+dur)%60).padStart(2,'0');
-    sl.push(`${h}:${m}-${h2}:${m2}`);
+    // Verificar si el slot cae en descanso
+    const bloqueado=descansos.some(d=>cur<d.fin && cur+dur>d.ini);
+    if(!bloqueado){
+      const h=String(Math.floor(cur/60)).padStart(2,'0'),m=String(cur%60).padStart(2,'0');
+      const h2=String(Math.floor((cur+dur)/60)).padStart(2,'0'),m2=String((cur+dur)%60).padStart(2,'0');
+      sl.push(`${h}:${m}-${h2}:${m2}`);
+    }
     cur+=dur;
   }
   return sl;
@@ -1000,17 +1138,6 @@ window.setAtab = (tab) => {
   });
   document.querySelectorAll('.atab').forEach((b,i)=>b.classList.toggle('on',['alumnos','cursos','nuevo','servicios-adm'][i]===tab));
 };
-
-// Icon picker
-document.addEventListener('click', e => {
-  if (e.target.closest('#icon-picker')) {
-    const txt = e.target.textContent.trim();
-    if (txt.length <= 4 && txt.trim().length > 0) {
-      const inp = document.getElementById('nc-icon');
-      if (inp) inp.value = txt;
-    }
-  }
-});
 
 window.toggleTipoConfig = () => {
   document.getElementById('sesiones-config').style.display = document.getElementById('nc-tipo')?.value==='sesiones'?'block':'none';
@@ -1041,11 +1168,20 @@ window.agregarCurso = async () => {
     img:document.getElementById('nc-img')?.value.trim()||'',
     horaInicio:document.getElementById('nc-h-ini')?.value||'09:00',
     horaFin:document.getElementById('nc-h-fin')?.value||'22:00',
+    descansos:document.getElementById('nc-descansos')?.value.trim()||'',
     duracion:parseInt(document.getElementById('nc-dur')?.value)||30,
     grupoWA:document.getElementById('nc-grupo-wa')?.value.trim()||'',
+    camposReq: {
+      dni: document.getElementById('nc-req-dni')?.checked ?? true,
+      edad: document.getElementById('nc-req-edad')?.checked ?? true,
+      ig: document.getElementById('nc-req-ig')?.checked ?? true,
+      email: document.getElementById('nc-req-email')?.checked ?? false,
+      altura: document.getElementById('nc-req-altura')?.checked ?? false,
+      medidas: document.getElementById('nc-req-medidas')?.checked ?? false,
+    },
     finalizado:false, oculto:false, creado:Date.now()
   });
-  ['nc-titulo','nc-desc','nc-costo','nc-cupos','nc-fecha','nc-hora','nc-lugar','nc-ig','nc-wp','nc-img','nc-meses','nc-grupo-wa','nc-icon'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['nc-titulo','nc-desc','nc-costo','nc-cupos','nc-fecha','nc-hora','nc-lugar','nc-ig','nc-wp','nc-img','nc-meses','nc-grupo-wa','nc-icon','nc-descansos'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   toast('✅ Curso publicado');
   setAtab('cursos');
 };
@@ -1122,6 +1258,7 @@ function renderAdminCursos() {
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
         <button class="bsm gr" onclick="window.editCurso('${k}')">✏️ Editar</button>
+        ${c.tipo==='sesiones'?`<button class="bsm bl" onclick="window.verPlanillaTurnos('${k}')">📋 Turnos</button>`:''}
         <button class="bsm ${c.finalizado?'gr':'bl'}" onclick="window.togFin('${k}',${!c.finalizado})">${c.finalizado?'✅ Reactivar':'🏁 Finalizar'}</button>
         <button class="bsm ${c.oculto?'gr':'bl'}" onclick="window.togOc('${k}',${!c.oculto})">${c.oculto?'👁️ Mostrar':'🙈 Ocultar'}</button>
         <button class="bsm re" onclick="window.delCurso('${k}')">🗑️</button>
@@ -1314,6 +1451,11 @@ function fFecha(f){
 
 function openModal(){ document.getElementById('moverlay').style.display='flex'; setTimeout(()=>{const f=document.getElementById('pin-inp');if(f)f.focus();},80); }
 window.closeModal = () => { document.getElementById('moverlay').style.display='none'; };
+
+window.copiarLinkCurso = (id) => {
+  const url = window.location.origin + window.location.pathname + '#curso-' + id;
+  navigator.clipboard.writeText(url).then(() => toast('🔗 Link copiado — compartilo donde quieras', false));
+};
 document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
 
 window.toast = (msg, autohide=false) => {
@@ -1501,6 +1643,19 @@ window.delServicio = async (id) => {
   });
 };
 
+// ── CONTADOR VISITANTES ─────────────────────────────────────────────────────
+setTimeout(() => {
+  try {
+    const today = new Date().toISOString().slice(0,10).replace(/-/g,'');
+    onValue(ref(db,'tomauno/stats/visitas/'+today), snap=>{
+      update(ref(db,'tomauno/stats/visitas'),{[today]:(snap.val()||0)+1});
+    },{onlyOnce:true});
+    onValue(ref(db,'tomauno/stats/totalVisitas'), snap=>{
+      update(ref(db,'tomauno/stats'),{totalVisitas:(snap.val()||0)+1});
+    },{onlyOnce:true});
+  } catch(e){}
+}, 3000);
+
 // ── CANVAS BACKGROUND ────────────────────────────────────────────────────────
 (function(){
   const cv = document.getElementById('bg-canvas');
@@ -1654,6 +1809,16 @@ function updateStats() {
   const si = document.getElementById('stat-insc');
   if (sc) sc.textContent = activeCursos;
   if (si) si.textContent = totalInsc;
+}
+
+// WA encoding: preserva emojis y acentos, solo codifica caracteres especiales de URL
+function waEncode(text) {
+  return Array.from(text).map(c => {
+    const code = c.codePointAt(0);
+    if (code > 127) return c;
+    if (/[a-zA-Z0-9 \-_.,!?:\/\n@()]/.test(c)) return c;
+    return encodeURIComponent(c);
+  }).join('').replace(/\n/g, '%0A').replace(/ /g, '%20');
 }
 
 function beep(){
